@@ -1,0 +1,262 @@
+/* Home page: the Batch page's hero, grid and switch, plus the group's new layout. */
+
+/* the grid runs down the whole page, behind the cards */
+.page-grid{ position:fixed; top:-32px; left:-32px; right:0; bottom:0; z-index:-1; pointer-events:none;
+  background:
+    linear-gradient(rgba(154,166,187,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(154,166,187,.055) 1px, transparent 1px);
+  background-size:32px 32px; animation:page-grid 26s linear infinite; }
+.page-grid::after{ content:''; position:fixed; inset:0; pointer-events:none;
+  background:
+    radial-gradient(700px 420px at 10% 8%, rgba(122,109,240,.10), transparent 70%),
+    radial-gradient(640px 400px at 95% 45%, rgba(43,209,209,.06), transparent 70%),
+    radial-gradient(700px 420px at 30% 100%, rgba(91,134,229,.07), transparent 70%); }
+@keyframes page-grid{ from{ transform:translate(0,0); } to{ transform:translate(32px,32px); } }
+
+/* hero: the name large on the left, what it does on the right */
+.page-hero{ position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+  gap:44px; align-items:center; padding:30px 4px 28px; margin-bottom:24px; border-bottom:1px solid var(--line); }
+.hero-bg{ position:absolute; inset:-8px -24px 0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(420px 220px at 18% 60%, rgba(122,109,240,.20), transparent 70%),
+    radial-gradient(380px 200px at 82% 40%, rgba(43,209,209,.10), transparent 70%); }
+.page-hero .hero-title{ font-family:'Space Grotesk','Inter',sans-serif; font-size:64px; line-height:1; font-weight:700;
+  letter-spacing:-.02em; margin:0;
+  background:linear-gradient(90deg,#a99ff7 0%,#7fa4f0 50%,#2bd1d1 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hero-scan{ position:relative; height:2px; margin-top:18px; max-width:300px; background:var(--line);
+  overflow:hidden; border-radius:2px; }
+.hero-scan span{ position:absolute; top:0; left:-40%; width:40%; height:100%;
+  background:linear-gradient(90deg,transparent,#7a6df0,#2bd1d1,transparent); animation:hero-scan 2.8s ease-in-out infinite; }
+@keyframes hero-scan{ 0%{ left:-40%; } 100%{ left:100%; } }
+.hero-right{ border-left:2px solid; border-image:linear-gradient(180deg,#7a6df0,#2bd1d1) 1; padding-left:26px; }
+.hero-right p{ font-size:15px; line-height:1.7; color:#c3cbda; margin:0; }
+.hero-right .hero-sub{ margin-top:12px; color:var(--text); font-weight:600; }
+@media (max-width:820px){ .page-hero{ grid-template-columns:1fr; gap:16px; } .page-hero .hero-title{ font-size:48px; } }
+
+/* card titles in Space Grotesk at one size */
+.row1 .card h3, .forensic > h3{ font-size:18px; font-weight:700; }
+
+/* Source Analysis: upload button and view picker on one row */
+.src-row{ display:flex; gap:10px; align-items:center; margin-bottom:14px; }
+.src-row .chip{ flex:none; display:inline-flex; align-items:center; }
+.src-row .view-select{ flex:1; max-width:none; min-width:0; height:36px; font-size:13px; font-weight:600; }
+.chip-ic{ width:15px; height:15px; margin-right:6px; fill:none; stroke:currentColor; stroke-width:1.9;
+  stroke-linecap:round; stroke-linejoin:round; }
+
+/* the empty stage reads as a drop box */
+.analysis .stage{ border:2px dashed #4a5266; background:#1b2230; transition:border-color .15s, background .15s; }
+.analysis .stage:has(.drop-ph[style*="none"]){ border-style:solid; border-width:1px; border-color:var(--line); }
+.drop-ph{ display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer; text-align:center; }
+.drop-ph svg{ width:38px; height:38px; fill:none; stroke:var(--accent); stroke-width:1.8;
+  stroke-linecap:round; stroke-linejoin:round; opacity:1; margin-bottom:4px; }
+.drop-main{ font-size:14px; font-weight:650; color:var(--text); }
+.drop-sub{ font-size:12.5px; color:var(--muted); }
+.analysis .stage:hover:has(.drop-ph:not([style*="none"])){ border-color:var(--accent); background:rgba(43,182,230,.06); }
+
+/* Explanation Check switch, same as the Batch page */
+.del-switch{ display:flex; align-items:flex-start; gap:14px; cursor:pointer; position:relative;
+  padding:12px 14px; margin:14px 0 10px; background:var(--panel-2); border:1px solid var(--line); border-radius:12px; }
+.del-switch input{ position:absolute; opacity:0; width:1px; height:1px; }
+.tgl{ flex:none; position:relative; width:46px; height:26px; margin-top:1px; border-radius:999px;
+  background:#4a5266; transition:background .15s; }
+.tgl::after{ content:''; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%;
+  background:#fff; transition:transform .15s; box-shadow:0 1px 3px rgba(0,0,0,.4); }
+.del-switch input:checked + .tgl{ background:#16a34a; }
+.del-switch input:checked + .tgl::after{ transform:translateX(20px); }
+.del-switch input:focus-visible + .tgl{ outline:2px solid var(--accent); outline-offset:3px; }
+.tgl-text strong{ display:block; font-size:14.5px; font-weight:650; color:var(--text); }
+.tgl-sub{ display:block; font-size:12.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+
+/* How the System Reached This Result: three tiles and an accented result box */
+.forensic .verdict-strip .vs-item{ background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+.forensic .vs-label{ font-weight:700; }
+.forensic .gate-box{ border-left:3px solid var(--accent); }
+
+/* feature panels: tabs above the pager */
+.pg-tabs{ display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
+.pg-tab{ font:inherit; font-size:12.5px; font-weight:650; padding:6px 14px; border-radius:999px; cursor:pointer;
+  background:var(--panel-2); color:#c3cbda; border:1px solid var(--line); transition:.15s; }
+.pg-tab:hover{ color:var(--text); border-color:#5b6378; }
+.pg-tab.active{ background:var(--accent); color:#06222e; border-color:var(--accent); }
+.ident-title{ font-family:'Space Grotesk','Inter',sans-serif; font-size:22px !important; font-weight:700 !important; }
+
+@media (prefers-reduced-motion:reduce){ .page-grid, .hero-scan span{ animation:none; } }
+
+/* the Open Overlay button is kept in the page but not shown, per the new design */
+.src-row [hidden]{ display:none !important; }
+
+/* logo beside the big name; the scan line under it is gone */
+.hero-brand{ display:flex; align-items:center; gap:18px; }
+.hero-logo{ width:96px; height:auto; flex:none; filter:drop-shadow(0 6px 18px rgba(122,109,240,.35)); }
+@media (max-width:820px){ .hero-logo{ width:70px; } }
+
+/* remove the current picture */
+.stage{ position:relative; }
+.stage-remove{ position:absolute; top:10px; right:10px; z-index:3; height:30px; padding:0 12px 0 10px;
+  display:inline-flex; align-items:center; gap:6px; cursor:pointer; border-radius:999px;
+  background:rgba(14,17,23,.8); border:1px solid var(--line); color:var(--text);
+  font:inherit; font-size:12.5px; font-weight:650; transition:.15s; }
+.stage-remove svg{ width:10px; height:10px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; }
+.stage-remove:hover{ background:rgba(239,68,68,.2); border-color:rgba(239,68,68,.6); color:#ffb4b4; }
+.stage-remove[hidden]{ display:none; }
+
+/* no separate glow box behind the hero; the page background already glows */
+.home-hero .hero-bg{ display:none; }
+
+/* Results before there is a picture */
+.res-empty{ display:flex; align-items:center; gap:12px; padding:16px; margin-top:4px; border-radius:10px;
+  border:1px dashed #4a5266; background:#1b2230; color:#c3cbda; font-size:13.5px; line-height:1.5; }
+.res-empty svg{ width:26px; height:26px; flex:none; fill:none; stroke:var(--muted); stroke-width:1.7;
+  stroke-linecap:round; stroke-linejoin:round; }
+.res-empty[hidden], .res-body[hidden]{ display:none; }
+
+/* hero motion: a live label, a slow shimmer through the name, a gentle float on the logo */
+.hero-eyebrow{ display:flex; align-items:center; gap:10px; margin-bottom:12px;
+  font-family:'JetBrains Mono',ui-monospace,Consolas,monospace; font-size:12.5px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--muted); }
+.hero-dot{ width:8px; height:8px; border-radius:50%; background:#2bd1d1; animation:hero-pulse 2.2s ease-out infinite; }
+@keyframes hero-pulse{
+  0%{ box-shadow:0 0 0 0 rgba(43,209,209,.55); }
+  70%,100%{ box-shadow:0 0 0 10px rgba(43,209,209,0); }
+}
+.home-hero .hero-title{
+  background:linear-gradient(90deg,#a99ff7 0%,#7fa4f0 25%,#2bd1d1 50%,#7fa4f0 75%,#a99ff7 100%);
+  background-size:200% 100%; -webkit-background-clip:text; background-clip:text;
+  animation:hero-shimmer 7s ease-in-out infinite; }
+@keyframes hero-shimmer{ 0%,100%{ background-position:0% 50%; } 50%{ background-position:100% 50%; } }
+.hero-logo{ animation:hero-float 5s ease-in-out infinite; }
+@keyframes hero-float{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-5px); } }
+@media (prefers-reduced-motion:reduce){ .hero-dot, .home-hero .hero-title, .hero-logo{ animation:none; } }
+
+/* supported formats under the drop box */
+.drop-fmt{ margin-top:8px; font-size:11.5px; color:var(--muted); letter-spacing:.04em;
+  padding:3px 10px; border:1px solid var(--line); border-radius:999px; }
+
+/* Results: the verdict is the biggest thing in the card */
+.metrics .verdict-badge{ display:flex; align-items:center; gap:10px; margin:6px 0 18px; padding:12px 16px;
+  font-family:'Space Grotesk','Inter',sans-serif; font-size:26px; font-weight:700; letter-spacing:-.01em;
+  border-radius:12px; border:1px solid var(--line); background:var(--panel-2); color:var(--text); }
+.metrics .verdict-badge::before{ content:''; width:12px; height:12px; border-radius:50%; flex:none; background:var(--muted); }
+.metrics .verdict-badge.real{ background:rgba(34,197,94,.12); border-color:rgba(34,197,94,.55); color:#86efac; }
+.metrics .verdict-badge.real::before{ background:var(--good); box-shadow:0 0 0 4px rgba(34,197,94,.18); }
+.metrics .verdict-badge.ai{ background:rgba(239,68,68,.12); border-color:rgba(239,68,68,.55); color:#ffa3a3; }
+.metrics .verdict-badge.ai::before{ background:var(--bad); box-shadow:0 0 0 4px rgba(239,68,68,.18); }
+.metrics .verdict-badge.err{ font-size:18px; color:#ffb4b4; }
+.metrics .conf-head{ font-size:13px; }
+.metrics .bar{ height:10px; }
+
+/* What the System Found: the headline sentence in bold */
+.summary-card .summary-text{ font-weight:400; font-size:14.5px; line-height:1.6; color:#d7dce6; }
+.summary-card .summary-text .reading-list li strong{ color:#f3f6fb; font-weight:700; }
+
+/* both columns end on the same line */
+.row1{ align-items:stretch; }
+.row1 > .card.analysis{ height:100%; }
+.right-col .summary-card{ flex:1; }
+
+/* loading skeleton: shimmering placeholders while the picture is classified */
+.skel{ display:none; flex-direction:column; gap:10px; }
+.card.is-loading .skel{ display:flex; }
+.card.is-loading .res-body, .card.is-loading .res-empty,
+.card.is-loading .summary-text, .card.is-loading .summary-full, .card.is-loading .summary-more{ display:none !important; }
+.sk{ display:block; height:12px; border-radius:6px;
+  background:linear-gradient(90deg,#2c3342 0%,#3a4357 45%,#2c3342 90%); background-size:200% 100%;
+  animation:sk-shimmer 1.3s ease-in-out infinite; }
+.sk-s{ width:35%; } .sk-m{ width:60%; } .sk-l{ width:92%; height:15px; } .sk-t{ width:100%; height:10px; }
+.sk-xl{ width:100%; height:52px; border-radius:12px; }
+.sk-bar{ width:100%; height:10px; border-radius:999px; }
+.sk-btn{ width:100%; height:40px; border-radius:10px; margin-top:6px; }
+.sk-gap{ height:6px; background:none; animation:none; }
+@keyframes sk-shimmer{ 0%{ background-position:100% 0; } 100%{ background-position:-100% 0; } }
+@media (prefers-reduced-motion:reduce){ .sk{ animation:none; } }
+
+/* ======================================================================== *
+ *  Feature cards: compact, picture beside its details
+ * ======================================================================== */
+/* the tabs already say which view is showing */
+.pg-label{ display:none; }
+
+.ident-card{ padding:16px 18px; margin-bottom:14px; }
+.ident-title{ margin-bottom:10px; }
+
+/* one view: heatmap on the left, its reading on the right */
+.pager-slot .ident-panes.cols-1{ grid-template-columns:minmax(0,1fr); }
+.pager-slot .ident-panes.cols-1 .map-pane{
+  display:grid; grid-template-columns:260px minmax(0,1fr); column-gap:18px; align-items:start; }
+.pager-slot .ident-panes.cols-1 .map-pane > img{ grid-column:1; grid-row:1 / span 30; }
+.pager-slot .ident-panes.cols-1 .map-pane > *:not(img){ grid-column:2; }
+.pager-slot .ident-panes.cols-1 .map-pane > figcaption{ margin-top:0; }
+
+/* side by side: every map at the same modest height */
+.ident-panes.cols-2 .map-pane img, .ident-panes.cols-3 .map-pane img{
+  max-height:220px; object-fit:contain; }
+.map-pane img{ max-height:260px; object-fit:contain; }
+
+/* the arrows sit level with the card, not halfway down the screen */
+.pg-btn{ position:static; align-self:center; width:38px; height:38px; font-size:22px; }
+
+/* the closing line of each card, a little tighter */
+.ident-why{ margin-top:14px; padding:12px 16px; font-size:14px; }
+
+@media (max-width:760px){
+  .pager-slot .ident-panes.cols-1 .map-pane{ grid-template-columns:1fr; }
+  .pager-slot .ident-panes.cols-1 .map-pane > *{ grid-column:1 !important; grid-row:auto !important; }
+}
+
+/* ======================================================================== *
+ *  Export Report (print / save as PDF): the analysis only
+ * ======================================================================== */
+@media print{
+  @page{ margin:12mm; }
+  html, body{ -webkit-print-color-adjust:exact; print-color-adjust:exact; background:#0e1117 !important; }
+  .topbar, .page-grid, .page-hero, .section-title, .card.specs, .card.feedback,
+  #perf-toggle, #perf-panel, .modal-backdrop,
+  .src-row, .stage-remove, .del-switch, .del-status, .report-note, #btn-export,
+  .summary-more, .pg-tabs, .pg-btn, .drop-ph{ display:none !important; }
+  .wrap{ max-width:none; padding:0; margin:0; }
+  .row1{ align-items:start; gap:12px; margin-bottom:12px; }
+  .row1 > .card.analysis{ height:auto; }
+  .right-col{ gap:12px; }
+  .right-col .summary-card{ flex:none; }
+  .analysis .stage{ min-height:0; border:1px solid var(--line); padding:6px; }
+  .stage img{ max-height:300px; }
+  .row1 .card, .ident-card, .gate-box, .verdict-strip{ break-inside:avoid; box-shadow:none; }
+  .detail-block, .assembly{ display:none !important; }   /* the full reading already prints in What the System Found */
+  /* each feature prints its side-by-side page, so all its maps are on paper */
+  .pager-viewport{ height:auto !important; overflow:visible; }
+  .pager-track{ transform:none !important; display:block; }
+  .pager-slot{ display:none; }
+  .pager-slot:last-child{ display:block; }
+  /* keep the screen's columns on paper, a little smaller, so it stays short */
+  body{ zoom:.78; }
+  .row1{ grid-template-columns:1.45fr 1fr !important; }
+  .verdict-strip{ grid-template-columns:repeat(3,1fr) !important; }
+  .gbar-row{ grid-template-columns:150px 1fr 120px !important; gap:12px !important; }
+  .gbar-val{ text-align:right !important; }
+  .ident-panes.cols-2{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .ident-panes.cols-3{ grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+  .ident-panes.cols-4{ grid-template-columns:repeat(4,minmax(0,1fr)) !important; }
+  .map-pane img, .ident-panes .map-pane img{ max-height:170px; }
+  .ident-card{ padding:12px 14px; margin-bottom:10px; }
+}
+
+/* ======================================================================== *
+ *  The closing line of each feature: centred, with its key phrases marked
+ * ======================================================================== */
+.ident-why{ display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center;
+  margin:16px auto 0; padding:14px 22px 16px; max-width:760px;
+  color:#151a28; border-radius:12px; border:1px solid #e3e6ee;
+  background:linear-gradient(90deg,#7a6df0,#5b86e5,#2bd1d1) top / 100% 4px no-repeat, #ffffff;
+  padding-top:16px; box-shadow:0 8px 22px -14px rgba(0,0,0,.6); }
+.why-label{ font-family:'JetBrains Mono',ui-monospace,Consolas,monospace; font-size:11px; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase; color:#5d6679; }
+.why-text{ font-size:15.5px; line-height:1.6; font-weight:500; }
+.why-text strong{ font-weight:800; }
+.why-text mark{ padding:1px 6px; border-radius:5px; font-weight:750; color:inherit; }
+.why-text mark.hl-same{ background:#cffafe; color:#155e75; }
+.why-text mark.hl-other{ background:#fef3c7; color:#78350f; }
+.why-text mark.hl-split{ background:#ede9fe; color:#4c1d95; }
+
+/* Home uses the same width as the Batch page */
+main.wrap{ max-width:1400px; }

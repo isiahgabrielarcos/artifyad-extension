@@ -1,0 +1,52 @@
+/* Extra page: the Batch page's grid background and card style. */
+.wrap.wide{ max-width:1180px; }
+
+/* the grid runs down the whole page, behind the cards */
+.page-grid{ position:fixed; top:-32px; left:-32px; right:0; bottom:0; z-index:-1; pointer-events:none;
+  background:
+    linear-gradient(rgba(154,166,187,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(154,166,187,.055) 1px, transparent 1px);
+  background-size:32px 32px;
+  animation:page-grid 26s linear infinite; }
+.page-grid::after{ content:''; position:fixed; inset:0; pointer-events:none;
+  background:
+    radial-gradient(700px 420px at 10% 8%, rgba(122,109,240,.10), transparent 70%),
+    radial-gradient(640px 400px at 95% 45%, rgba(43,209,209,.06), transparent 70%),
+    radial-gradient(700px 420px at 30% 100%, rgba(91,134,229,.07), transparent 70%); }
+@keyframes page-grid{ from{ transform:translate(0,0); } to{ transform:translate(32px,32px); } }
+
+/* the page card and its header, with the short brand accent on the divider */
+.extra-card{ padding:26px 28px 28px; }
+.extra-head{ position:relative; padding-bottom:16px; margin-bottom:22px; }
+.extra-head::after{ content:''; position:absolute; left:0; right:0; bottom:0; height:1px;
+  background:linear-gradient(90deg,#7a6df0 0,#2bd1d1 72px,var(--line) 72px,var(--line) 100%); }
+.extra-head h2{ font-size:22px; font-weight:700; letter-spacing:.04em; margin-bottom:6px; }
+.extra-head p{ font-size:14px; color:#c3cbda; line-height:1.6; }
+
+/* the tiles: three across, the last row starts on the left */
+.extra-card .extra-grid{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px; }
+.extra-card .extra-tile{
+  position:relative; overflow:hidden; display:flex; flex-direction:column;
+  padding:22px 24px; border-radius:12px; text-decoration:none; color:var(--text);
+  background:var(--panel-2); border:1px solid var(--line);
+  transition:border-color .15s, transform .15s, box-shadow .15s;
+}
+.extra-card .extra-tile::before{ content:''; position:absolute; inset:0; pointer-events:none; opacity:0;
+  background:radial-gradient(320px 160px at 0% 0%, rgba(122,109,240,.16), transparent 70%);
+  transition:opacity .2s; }
+.extra-card .extra-tile:hover{ border-color:#5b6378; transform:translateY(-2px);
+  box-shadow:0 12px 28px -18px rgba(0,0,0,.8); }
+.extra-card .extra-tile:hover::before{ opacity:1; }
+.extra-card .extra-tile:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+.extra-card .extra-h{ font-family:'Space Grotesk','Inter',sans-serif; font-size:20px; font-weight:700;
+  margin-bottom:8px; color:var(--text); }
+.extra-card .extra-tile p{ font-size:13.5px; line-height:1.6; color:#c3cbda; margin:0 0 16px; }
+.extra-card .extra-go{ margin-top:auto; display:inline-flex; align-items:center; gap:7px;
+  font-size:13.5px; font-weight:700; color:var(--accent); }
+.extra-card .extra-go svg{ width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.9;
+  stroke-linecap:round; stroke-linejoin:round; transition:transform .15s; }
+.extra-card .extra-tile:hover .extra-go svg{ transform:translateX(3px); }
+
+@media (max-width: 900px){ .extra-card .extra-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+@media (max-width: 600px){ .extra-card .extra-grid{ grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce){ .page-grid{ animation:none; } }

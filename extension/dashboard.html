@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="img-src 'self' data: https:; script-src 'self'; style-src 'self' 'unsafe-inline';" />
+  <title>ArtifyAD | Dashboard</title>
+  <link rel="icon" type="image/png" href="icons/icon32.png" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="theme-light.css" />
+  <script src="config.js"></script>
+  <script src="theme.js"></script>
+  <script src="footer.js" defer></script>
+</head>
+<body>
+  <div class="page-grid" aria-hidden="true"></div>
+  <!-- Blocking terms overlay. Nothing behind it is reachable until the user
+       acts: the page cannot scroll, take clicks, or receive keyboard focus.
+       Shown once per session. -->
+  <div class="modal-backdrop" id="terms-modal" role="dialog" aria-modal="true"
+       aria-labelledby="terms-title">
+    <div class="modal">
+      <h2 id="terms-title">Before You Use ArtifyAD</h2>
+
+      <div class="modal-warn">
+        <strong>This tool can be wrong.</strong>
+        It gives you a probability, not a certainty. A result is not proof of
+        who made a picture, and it should never be the only thing you rely on
+        for a decision that affects someone.
+      </div>
+
+      <div class="modal-body">
+        <p><strong>What happens to your images.</strong> Pictures you analyse are
+        sent over the internet to the ArtifyAD detection service. They are read once
+        to produce a result. They are not stored, not shared, and not used to
+        train anything.</p>
+
+        <p><strong>What this tool is for.</strong> It was built for education and
+        research, to help people look more closely at digital artwork. Please
+        only analyse pictures you have the right to use.</p>
+
+        <p><strong>Images from other websites.</strong> ArtifyAD does not control
+        and is not responsible for pictures fetched from elsewhere. Any
+        watermarks, credits or copyright stay with whoever made them.</p>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" id="terms-decline">Close ArtifyAD</button>
+        <button class="btn-primary" id="terms-accept">I understand and accept</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Second, separate step: shown once, the first time a file is chosen from
+       this computer. Kept apart from the terms so the two are never stacked. -->
+  <div class="modal-backdrop" id="upload-modal" role="dialog" aria-modal="true"
+       aria-labelledby="upload-title" hidden>
+    <div class="modal modal-sm">
+      <h2 id="upload-title">About the picture you are about to open</h2>
+      <div class="modal-body">
+        <p>The file is sent over the internet to the ArtifyAD detection service and
+        read once to produce a result. It is not kept afterwards. Nothing on
+        your computer is changed.</p>
+        <p class="modal-note">You will only see this message once.</p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="upload-cancel">Cancel</button>
+        <button class="btn-primary" id="upload-continue">Choose a picture</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 46 32" fill="#fff" aria-hidden="true"><path d="M0.4,27 C0.2,12.5 8.6,0 20.6,0 C31,0 38.8,9 43.2,23.6 L41.6,24 C36.6,11.2 29.6,4.1 20.6,4.1 C12.2,4.1 7,12 6.8,21.6 Z"/><path d="M21.6,8 C23.2,10 24.6,12.8 26.6,17 C28.6,20.4 31,23.2 32.2,25.8 C32,27.8 30.6,29.8 29.3,31 C28.4,29.5 27.4,26.8 26.2,23.6 C25.1,20.4 24,17.6 22.3,14.6 C19.8,17.6 15.8,22 11.6,26.2 C8.8,28.9 6.2,31.2 3.2,31.6 C1.2,31.7 0.2,30 0.2,27 L0.4,21.6 C3,20.2 6.6,19.6 9,18.8 C13.4,16.4 17.8,12.4 21.6,8 Z"/><circle cx="44.9" cy="26.7" r="1.1"/></svg>
+      <span>ArtifyAD</span>
+    </div>
+    <nav class="site-nav" aria-label="Main">
+      <a href="dashboard.html" aria-current="page">HOME</a>
+      <a href="batch.html">BATCH</a>
+      <a href="extra.html">EXTRA</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="page-hero home-hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-left">
+        <div class="hero-eyebrow"><span class="hero-dot" aria-hidden="true"></span>AI-generated digital drawing detector</div>
+        <div class="hero-brand">
+          <svg class="hero-logo" viewBox="0 0 46 32" aria-hidden="true">
+            <defs><linearGradient id="hero-logo-grad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#a99ff7"/><stop offset=".55" stop-color="#7fa4f0"/><stop offset="1" stop-color="#2bd1d1"/>
+            </linearGradient></defs>
+            <g fill="url(#hero-logo-grad)"><path d="M0.4,27 C0.2,12.5 8.6,0 20.6,0 C31,0 38.8,9 43.2,23.6 L41.6,24 C36.6,11.2 29.6,4.1 20.6,4.1 C12.2,4.1 7,12 6.8,21.6 Z"/><path d="M21.6,8 C23.2,10 24.6,12.8 26.6,17 C28.6,20.4 31,23.2 32.2,25.8 C32,27.8 30.6,29.8 29.3,31 C28.4,29.5 27.4,26.8 26.2,23.6 C25.1,20.4 24,17.6 22.3,14.6 C19.8,17.6 15.8,22 11.6,26.2 C8.8,28.9 6.2,31.2 3.2,31.6 C1.2,31.7 0.2,30 0.2,27 L0.4,21.6 C3,20.2 6.6,19.6 9,18.8 C13.4,16.4 17.8,12.4 21.6,8 Z"/><circle cx="44.9" cy="26.7" r="1.1"/></g>
+          </svg>
+          <h1 class="hero-title">ArtifyAD</h1>
+        </div>
+      </div>
+      <div class="hero-right">
+        <p>Upload a picture and ArtifyAD determines whether it is AI-generated or
+        human-made, then shows which parts of the picture drove that answer.</p>
+        <p class="hero-sub">The tool gives a probability, not proof.</p>
+      </div>
+    </section>
+
+    <!-- Row 1: source analysis + metrics/terms -->
+    <section class="row1">
+      <div class="card analysis">
+        <h3>Source Analysis</h3>
+        <div class="src-row">
+          <button class="chip" id="btn-upload"><svg class="chip-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16 15 11l-8.5 8.5"/></svg>Upload Image</button>
+          <button class="chip" id="btn-overlay" hidden>Open Overlay</button>
+          <input type="file" id="file-input" accept="image/*" hidden />
+          <select id="view-select" class="view-select" aria-label="What to show">
+            <option value="original">Original Picture</option>
+            <option value="spatial">Spatial branch (summary)</option>
+            <option value="frequency">Frequency analysis (summary)</option>
+            <option value="fusion">Combined analysis</option>
+          </select>
+        </div>
+        <div class="view-caption" id="view-caption" hidden></div>
+        <div class="stage" id="stage">
+          <div class="ph drop-ph" id="stage-ph">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5m0 0-4 4m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>
+            <div class="drop-main">Drop an image here</div>
+            <div class="drop-sub">or click to choose one</div>
+            <div class="drop-fmt">JPG, PNG or WEBP</div>
+          </div>
+          <button type="button" class="stage-remove" id="btn-remove" title="Remove this picture" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>Remove</button>
+          <div class="spinner" id="stage-spinner"></div>
+          <div class="stage-note" id="stage-note" hidden></div>
+          <img id="img-original" alt="Original" />
+          <img id="img-heatmap" alt="Heatmap" />
+        </div>
+        <label class="del-switch" for="opt-deletion">
+          <input type="checkbox" id="opt-deletion" />
+          <span class="tgl" aria-hidden="true"></span>
+          <span class="tgl-text">
+            <strong>Explanation Check</strong>
+            <span class="tgl-sub">Targeted against random removal on this picture. The result
+            shows first. This fills in after and takes longer than detection alone.</span>
+          </span>
+        </label>
+        <div class="del-status" id="del-status" hidden></div>
+        <div class="report-note">System had a wrong prediction? <a id="report-link">Report it here.</a></div>
+      </div>
+
+      <div class="right-col">
+        <div class="card metrics">
+          <h3>Results</h3>
+          <div class="res-empty" id="res-empty">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16 15 11l-8.5 8.5"/></svg>
+            <span>No result yet. Upload a picture to see what ArtifyAD finds.</span>
+          </div>
+          <div class="skel" aria-hidden="true">
+            <span class="sk sk-s"></span><span class="sk sk-xl"></span>
+            <span class="sk sk-m"></span><span class="sk sk-bar"></span>
+            <span class="sk sk-m"></span><span class="sk sk-btn"></span>
+          </div>
+          <div class="res-body" id="res-body" hidden>
+            <div class="muted">Binary Classification</div>
+            <div class="verdict-badge" id="badge">ANALYZING&hellip;</div>
+
+            <div class="conf-head"><span>Confidence Score</span><span id="conf-pct">-</span></div>
+            <div class="bar"><div class="bar-fill" id="conf-bar"></div></div>
+
+            <div class="proc-row"><span>Processing Time</span><span id="proc-time">-</span></div>
+
+            <button class="export" id="btn-export">Export Report</button>
+          </div>
+        </div>
+
+        <div class="card summary-card">
+          <h3>What the System Found</h3>
+          <div class="skel" aria-hidden="true">
+            <span class="sk sk-l"></span><span class="sk sk-l"></span><span class="sk sk-m"></span>
+            <span class="sk sk-gap"></span>
+            <span class="sk sk-t"></span><span class="sk sk-t"></span><span class="sk sk-t"></span><span class="sk sk-s"></span>
+          </div>
+          <div class="summary-text" id="summary-text">
+            Analyse a picture to see a summary here.
+          </div>
+          <p class="summary-full" id="summary-full" hidden></p>
+          <div class="summary-more" id="summary-more" hidden>
+            Scroll down for the full explanation, including the heatmaps for
+            each feature the system looked at.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interpretability panel: per-identifier heatmaps in both domains -->
+    <section class="card forensic" id="forensic-section" hidden>
+      <h3>How the System Reached This Result</h3>
+      <p class="panel-intro">
+        ArtifyAD looks at a picture in two separate ways: directly at the pixels,
+        and at the picture's frequencies, a way of measuring detail at different
+        scales. A third analysis combines both.
+      </p>
+
+      <div class="verdict-strip" id="verdict-strip">
+        <div class="vs-item">
+          <span class="vs-label">Spatial branch</span>
+          <span class="vs-val" id="br-spatial">not yet run</span>
+        </div>
+        <div class="vs-item">
+          <span class="vs-label">Frequency branch</span>
+          <span class="vs-val" id="br-frequency">not yet run</span>
+        </div>
+        <div class="vs-item">
+          <span class="vs-label">Combined analysis</span>
+          <span class="vs-val" id="br-fusion">not yet run</span>
+        </div>
+      </div>
+
+      <div class="gate-box" id="gate-box" hidden>
+        <div class="gate-verdict" id="gate-verdict"></div>
+        <div class="gate-agree" id="gate-agree"></div>
+        <p class="gate-story" id="gate-story"></p>
+        <div class="gate-bars" id="gate-bars"></div>
+        <p class="gate-note">
+          The gate's three arbitration weights for this picture. They add up to
+          100%.
+        </p>
+      </div>
+
+      <div id="identifier-list"></div>
+
+      <div class="assembly" id="assembly">
+        <div class="assembly-h">The full reading</div>
+        <div id="assembly-text"></div>
+      </div>
+
+      <details class="detail-block" id="detail-block">
+        <summary>Detailed numbers</summary>
+        <div id="detail-body"></div>
+      </details>
+    </section>
+
+    <!-- Row 2: measured performance on unseen generators -->
+    <!-- Held back on the advisor's advice. A real button, so the keyboard and
+         screen readers can reach it, but drawn as a plain rule rather than a
+         control; clicking it shows or hides the panel below. -->
+    <button type="button" class="rule-toggle" id="perf-toggle"
+            aria-expanded="false" aria-controls="perf-panel"
+            aria-label="Show measured performance"><span class="rule-line"></span></button>
+    <section class="card perf" id="perf-panel" hidden>
+      <div class="perf-head">
+        <h3>Measured Performance</h3>
+        <div class="muted">ArtifyAD (full), dataset V2 with resolution augmentation, stage-1 best (epoch 48, gate not learned), held-out set of 5,000 images: 2,500 held-out human
+          artworks and 2,500 AI images from generators absent from training (FLUX.1-dev, Midjourney v6,
+          CycleGAN, AnimeGAN)</div>
+      </div>
+      <div class="stat-strip">
+        <div class="stat"><div class="stat-label">ACCURACY</div><div class="stat-val">63.6%</div></div>
+        <div class="stat"><div class="stat-label">PRECISION</div><div class="stat-val">91.9%</div></div>
+        <div class="stat"><div class="stat-label">RECALL</div><div class="stat-val">29.8%</div></div>
+        <div class="stat"><div class="stat-label">F1-SCORE</div><div class="stat-val">45.0%</div></div>
+        <div class="stat"><div class="stat-label">AUC-ROC</div><div class="stat-val">0.819</div></div>
+      </div>
+      <div class="confusion">
+        <div class="cm-cell"><div class="cm-label">TRUE NEGATIVE</div><div class="cm-val">2,434</div></div>
+        <div class="cm-cell"><div class="cm-label">FALSE POSITIVE</div><div class="cm-val">66</div></div>
+        <div class="cm-cell"><div class="cm-label">FALSE NEGATIVE</div><div class="cm-val">1,756</div></div>
+        <div class="cm-cell"><div class="cm-label">TRUE POSITIVE</div><div class="cm-val">744</div></div>
+      </div>
+      <p class="muted perf-note">
+        Recall is materially lower than precision: the system is conservative,
+        missing 1,756 of 2,500 AI images rather than mislabelling human art. Recall
+        depends on the unseen generator: AnimeGAN 89.1%, CycleGAN 17.0%, FLUX.1-dev
+        9.1%, Midjourney v6 3.8%. On the seen-distribution test split the same model
+        reaches 96.9% accuracy and 0.992 AUC. Unseen-generator figures are quoted here because they are
+        the honest estimate of field behaviour.
+      </p>
+    </section>
+
+    <!-- Row 3: model specs -->
+    <h2 class="section-title">Model Specifications</h2>
+    <section class="card specs">
+      <div class="spec-grid">
+        <div class="spec-block">
+          <div class="spec-h">Architecture</div>
+          <ul>
+            <li>Dual-branch: spatial CNN + block-wise frequency extractor</li>
+            <li>Frequency pathways: learnable DWT (edge), FFT (texture + spectral), DCT (structure)</li>
+            <li>Fusion: batch-normalised concatenation, 1&times;1 to 256, 3&times;3 mixing</li>
+            <li>Three MLP heads, then a gate over their three probabilities</li>
+            <li>Deep supervision: BCE(spatial) + BCE(frequency) + BCE(fusion)</li>
+            <li>Eight evidence channels, with cross-domain agreement on edges and texture</li>
+          </ul>
+        </div>
+        <div class="spec-block">
+          <div class="spec-h">Comparison Baselines (retrained)</div>
+          <ul>
+            <li>Lađević, A., Kramberger, T., Kramberger, R., &amp; Vlahek, D. (2024)</li>
+            <li>Man, Q. &amp; Cho, Y-I. (2026)</li>
+            <li>Wolter, M. et al. (2022), frequency-domain baseline</li>
+          </ul>
+        </div>
+        <div class="spec-block">
+          <div class="spec-h">Training Data</div>
+          <ul>
+            <li>Dataset V2, 35,000 images, balanced per class</li>
+            <li>Seen set split 70/15/15: 21,000 train, 4,500 validation, 4,500 test</li>
+            <li>AI: ArtGAN, TADNE, SDXL 1.0, Playground v2.5, Kandinsky 3, DALL-E 3</li>
+            <li>Human: six art categories (anime/manga, cartoon, clipart/line art, digital painting, scenic background, sketch/concept art) from Danbooru, Human-Art and DomainNet</li>
+            <li>Held-out generators: FLUX.1-dev, Midjourney v6, CycleGAN, AnimeGAN</li>
+            <li>ArtGAN generates at 128 px; its images were enlarged to 256 px, so training shrinks and re-enlarges images of both classes at matched rates and resolution does not predict the class</li>
+          </ul>
+        </div>
+        <div class="spec-block">
+          <div class="spec-h">Development Tools</div>
+          <ul>
+            <li>Python, PyTorch; trained on Kaggle (Tesla T4 GPU), served on CPU</li>
+            <li>Pillow, NumPy, PyArrow</li>
+            <li>OpenCLIP (dataset curation only, not in the detector)</li>
+          </ul>
+        </div>
+        <div class="spec-block"><div class="spec-h">Parameters</div><ul><li id="spec-params">read from the served model</li></ul></div>
+        <div class="spec-block"><div class="spec-h">Input Resolution</div><ul><li>224 × 224 pixels</li></ul></div>
+        <div class="spec-block"><div class="spec-h">Inference</div><ul><li>~220 ms per image (CPU, includes all interpretability maps)</li></ul></div>
+        <div class="spec-block"><div class="spec-h">Deployment</div><ul><li>FastAPI backend, online service over HTTPS</li><li>Images are processed in memory and not stored</li></ul></div>
+      </div>
+    </section>
+
+    <!-- Row 4: feedback -->
+    <section class="card feedback">
+      <h3>Send Feedback</h3>
+      <form id="fb-form">
+        <div class="fb-grid">
+          <select id="fb-type" required>
+            <option value="">Select feedback type...</option>
+            <option value="suggestion">Suggestion</option>
+            <option value="concern">Concern</option>
+            <option value="bug">Bug Report</option>
+            <option value="other">Other</option>
+          </select>
+          <input type="hidden" id="fb-email" />
+        </div>
+        <textarea id="fb-msg" rows="3" placeholder="Share your thoughts..." required></textarea>
+        <button type="submit" class="export">Submit Feedback</button>
+        <div id="fb-status" class="fb-status"></div>
+      </form>
+    </section>
+  </main>
+
+  <script src="dashboard.js" defer></script>
+</body>
+</html>

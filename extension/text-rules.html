@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="img-src 'self' data: https:; script-src 'self'; style-src 'self' 'unsafe-inline';" />
+  <title>ArtifyAD | Text Rules</title>
+  <link rel="icon" type="image/png" href="icons/icon32.png" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="extra.css" />
+  <link rel="stylesheet" href="text-rules.css" />
+  <link rel="stylesheet" href="theme-light.css" />
+  <script src="config.js"></script>
+  <script src="theme.js"></script>
+</head>
+<body>
+  <div class="page-grid" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 46 32" fill="#fff" aria-hidden="true"><path d="M0.4,27 C0.2,12.5 8.6,0 20.6,0 C31,0 38.8,9 43.2,23.6 L41.6,24 C36.6,11.2 29.6,4.1 20.6,4.1 C12.2,4.1 7,12 6.8,21.6 Z"/><path d="M21.6,8 C23.2,10 24.6,12.8 26.6,17 C28.6,20.4 31,23.2 32.2,25.8 C32,27.8 30.6,29.8 29.3,31 C28.4,29.5 27.4,26.8 26.2,23.6 C25.1,20.4 24,17.6 22.3,14.6 C19.8,17.6 15.8,22 11.6,26.2 C8.8,28.9 6.2,31.2 3.2,31.6 C1.2,31.7 0.2,30 0.2,27 L0.4,21.6 C3,20.2 6.6,19.6 9,18.8 C13.4,16.4 17.8,12.4 21.6,8 Z"/><circle cx="44.9" cy="26.7" r="1.1"/></svg>
+      <span>ArtifyAD</span>
+    </div>
+    <nav class="site-nav" aria-label="Main">
+      <a href="dashboard.html">HOME</a>
+      <a href="batch.html">BATCH</a>
+      <a href="extra.html" aria-current="page">EXTRA</a>
+    </nav>
+  </header>
+
+  <main class="wrap wide">
+
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="extra.html">Extra</a><span aria-hidden="true">/</span><span>Text rules</span>
+    </nav>
+
+    <!-- ------------------------------------------------------------- intro -->
+    <section class="card extra-card">
+      <div class="extra-head">
+        <h2>TEXT RULES</h2>
+        <p>Every sentence the tool writes about a picture is picked by a fixed IF rule from that picture&rsquo;s measurements. The wordings are fixed. Nothing is written freely.</p>
+      </div>
+
+      <div class="tr-overview-h">
+        <h3>The IFs, barebones</h3>
+      </div>
+      <div class="tr-tablewrap tr-bare-wrap">
+        <table class="tr-table tr-bare">
+          <thead><tr><th>Measurement</th><th>IF &rarr; THEN</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Branch score</th><td>
+                <div class="tr-bl"><span class="tr-bc">&ge; 0.50</span><span class="tr-ba">&rarr;</span><span class="tr-br">leaned AI-generated</span></div>
+                <div class="tr-bl"><span class="tr-bc">below 0.50</span><span class="tr-ba">&rarr;</span><span class="tr-br">leaned human-made</span></div>
+            </td></tr>
+            <tr><th scope="row">Branch lean vs final result</th><td>
+                <div class="tr-bl"><span class="tr-bc">same class</span><span class="tr-ba">&rarr;</span><span class="tr-br">&ldquo;same way as&rdquo;</span></div>
+                <div class="tr-bl"><span class="tr-bc">other class</span><span class="tr-ba">&rarr;</span><span class="tr-br">&ldquo;other way from&rdquo;</span></div>
+            </td></tr>
+            <tr><th scope="row">Agreement Value</th><td>
+                <div class="tr-bl"><span class="tr-bc">&ge; 0.50</span><span class="tr-ba">&rarr;</span><span class="tr-br">mostly the same</span></div>
+                <div class="tr-bl"><span class="tr-bc">0 to 0.50</span><span class="tr-ba">&rarr;</span><span class="tr-br">only partly the same</span></div>
+                <div class="tr-bl"><span class="tr-bc">below 0</span><span class="tr-ba">&rarr;</span><span class="tr-br">different areas</span></div>
+            </td></tr>
+            <tr><th scope="row">Entropy of a map</th><td>
+                <div class="tr-bl"><span class="tr-bc">below the median</span><span class="tr-ba">&rarr;</span><span class="tr-br">concentrated</span></div>
+                <div class="tr-bl"><span class="tr-bc">at or above the median</span><span class="tr-ba">&rarr;</span><span class="tr-br">spread</span></div>
+            </td></tr>
+            <tr><th scope="row">Spectral fade rate</th><td>
+                <div class="tr-bl"><span class="tr-bc">inside the range</span><span class="tr-ba">&rarr;</span><span class="tr-br">within</span></div>
+                <div class="tr-bl"><span class="tr-bc">below the range</span><span class="tr-ba">&rarr;</span><span class="tr-br">faster</span></div>
+                <div class="tr-bl"><span class="tr-bc">above the range</span><span class="tr-ba">&rarr;</span><span class="tr-br">slower</span></div>
+            </td></tr>
+            <tr><th scope="row">All three branches vs final result</th><td>
+                <div class="tr-bl"><span class="tr-bc">all match</span><span class="tr-ba">&rarr;</span><span class="tr-br">no extra line</span></div>
+                <div class="tr-bl"><span class="tr-bc">not all match</span><span class="tr-ba">&rarr;</span><span class="tr-br">an extra line</span></div>
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tr-overview-h tr-gap">
+        <h3>The templates</h3>
+        <span class="tr-tsub">The fixed words never change. An IF only picks the phrase for a slot, or adds one line.</span>
+      </div>
+      <div class="tr-tablewrap tr-bare-wrap">
+        <table class="tr-table tr-bare tr-templates">
+          <thead><tr><th>Text</th><th>Template</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">What this shows<small>Edges, Texture</small></th><td class="tr-tmpl"><span class="tr-slot a">AGREE</span>, and <span class="tr-slot c">LEAN</span>.</td></tr>
+            <tr><th scope="row">What this shows<small>Image structural consistency</small></th><td class="tr-tmpl">The evidence is <span class="tr-slot d">WHERE</span>. <span class="tr-slot c">LEAN</span>.<div class="tr-tnote">When the two branches differ, the sentence names each branch.</div></td></tr>
+            <tr><th scope="row">What this shows<small>Spectral patterns</small></th><td class="tr-tmpl"><span class="tr-slot s">FADE</span> The evidence is <span class="tr-slot d">WHERE</span>. It comes from the frequency branch, which leaned <span class="tr-slot c">WAY</span> the final result.</td></tr>
+            <tr><th scope="row">What this shows<small>Combined analysis</small></th><td class="tr-tmpl">The evidence is <span class="tr-slot d">WHERE</span>. It comes from the combined analysis, which leaned <span class="tr-slot c">WAY</span> the final result.</td></tr>
+            <tr><th scope="row">The full reading<small>Dashboard</small></th><td class="tr-tmpl"><span class="tr-slot x">EXTRA LINE</span> &nbsp;then one line per feature:&nbsp; <b>Feature:</b> its statement above<div class="tr-tnote">The extra line is the only part that may be missing. The fade rate phrase is left out of the reading.</div></td></tr>
+            <tr><th scope="row">The forensic summary<small>overlay and popup</small></th><td class="tr-tmpl"><span class="tr-slot b">BRANCHES</span> leaned <span class="tr-slot b">CLASS</span>. <span class="tr-slot a">AGREE</span> for edges and texture. The evidence is <span class="tr-slot d">WHERE</span> for the other features.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tr-overview-h tr-gap">
+        <h3>What fills each slot</h3>
+      </div>
+      <div class="tr-tablewrap tr-bare-wrap">
+        <table class="tr-table tr-bare tr-templates">
+          <thead><tr><th>Slot</th><th>Chosen by the IF</th><th>Possible fills</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="tr-slot a">AGREE</span></th><td>Agreement Value</td><td>Both branches marked mostly the same edges<br>The two branches marked only partly the same edges<br>The two branches marked different areas</td></tr>
+            <tr><th scope="row"><span class="tr-slot d">WHERE</span></th><td>Entropy against the median</td><td>concentrated in specific regions<br>spread across the image</td></tr>
+            <tr><th scope="row"><span class="tr-slot c">LEAN</span></th><td>Branch lean against the final result</td><td>both leaned the same way as the final result<br>both leaned the other way from the final result<br>only the spatial (or frequency) branch leaned the same way as the final result</td></tr>
+            <tr><th scope="row"><span class="tr-slot c">WAY</span></th><td>Branch lean against the final result</td><td>the same way as<br>the other way from</td></tr>
+            <tr><th scope="row"><span class="tr-slot s">FADE</span></th><td>Spectral fade rate</td><td>Fine-detail fade rate within the human-made training range.<br>Fine-detail fade rate faster than most human-made training pictures.<br>Fine-detail fade rate slower than most human-made training pictures.</td></tr>
+            <tr><th scope="row"><span class="tr-slot x">EXTRA LINE</span></th><td>All three branches against the final result</td><td>nothing, when all match<br>one line saying which branch leaned the other way, or that the spatial and frequency branches leaned in different directions</td></tr>
+            <tr><th scope="row"><span class="tr-slot b">BRANCHES</span> <span class="tr-slot b">CLASS</span></th><td>Branch score</td><td>AI-generated or human-made, for each branch</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <details class="card tr-card tr-fold">
+      <summary>What each IF does</summary>
+      <p class="tr-sub"><i class="tr-dot"></i> Lit rows are the ones Try it is using.</p>
+      <div class="tr-tablewrap">
+        <table class="tr-table tr-overview">
+          <thead><tr><th>The IF looks at</th><th>When it is</th><th>The text says</th></tr></thead>
+          <tbody>
+            <tr data-rule="conn2.both conn1.same"><th class="tr-grp" rowspan="3" scope="rowgroup">How a branch leaned<small>spatial, frequency, combined</small></th><td>The same class as the final result</td><td class="tr-says">&ldquo;&hellip; leaned the same way as the final result&rdquo;</td></tr>
+            <tr data-rule="conn2.neither conn1.other"><td>The other class</td><td class="tr-says">&ldquo;&hellip; leaned the other way from the final result&rdquo;</td></tr>
+            <tr data-rule="conn2.only-spatial conn2.only-frequency"><td>Only one of two branches matches the final result</td><td class="tr-says">&ldquo;only the spatial (or frequency) branch leaned the same way&rdquo;</td></tr>
+            <tr data-rule="agree.mostly"><th class="tr-grp" rowspan="3" scope="rowgroup">Do the two branches mark the same areas?<small>edges and texture</small></th><td>Agreement Value 0.50 or more</td><td class="tr-says">&ldquo;marked mostly the same edges (or textured areas)&rdquo;</td></tr>
+            <tr data-rule="agree.partly"><td>0 up to 0.50</td><td class="tr-says">&ldquo;marked only partly the same &hellip;&rdquo;</td></tr>
+            <tr data-rule="agree.different"><td>Below 0</td><td class="tr-says">&ldquo;marked different areas&rdquo;</td></tr>
+            <tr data-rule="dist.c"><th class="tr-grp" rowspan="2" scope="rowgroup">Where the evidence sat<small>every map</small></th><td>Entropy below the validation median</td><td class="tr-says">&ldquo;concentrated in specific regions&rdquo;</td></tr>
+            <tr data-rule="dist.d"><td>At or above the median</td><td class="tr-says">&ldquo;spread across the image&rdquo;</td></tr>
+            <tr data-rule="spec.within"><th class="tr-grp" rowspan="3" scope="rowgroup">Spectral fade rate</th><td>Inside the human-made training range</td><td class="tr-says">&ldquo;Fine-detail fade rate within the human-made training range.&rdquo;</td></tr>
+            <tr data-rule="spec.faster"><td>Below the range</td><td class="tr-says">&ldquo;&hellip; faster than most human-made training pictures.&rdquo;</td></tr>
+            <tr data-rule="spec.slower"><td>Above the range</td><td class="tr-says">&ldquo;&hellip; slower than most human-made training pictures.&rdquo;</td></tr>
+            <tr data-rule="first.none"><th class="tr-grp" rowspan="2" scope="rowgroup">Do all branches match the final result?</th><td>All three branches lean the way the final result does</td><td class="tr-says">Nothing extra is added</td></tr>
+            <tr data-rule="first.split first.against"><td>They do not</td><td class="tr-says">An extra line says which branch leaned the other way, or that the spatial and frequency branches leaned in different directions</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <!-- --------------------------------------------------------- try it -->
+    <details class="card tr-card tr-fold" id="try">
+      <summary>Try it</summary>
+      <div class="tr-h">
+        <div>
+          <p class="tr-sub">Change a measurement and see the three texts it produces.</p>
+        </div>
+        <div class="tr-actions">
+          <span class="tr-badge" id="tr-firedcount" aria-live="polite"></span>
+          <button type="button" class="tr-btn" id="tr-shuffle">Shuffle</button>
+          <button type="button" class="tr-btn ghost" id="tr-reset">Reset</button>
+        </div>
+      </div>
+
+      <div class="tr-play">
+        <div class="tr-controls" id="tr-controls"></div>
+
+        <div class="tr-outputs">
+          <div class="tr-block">
+            <div class="tr-block-h">Forensic summary <span>overlay and popup</span></div>
+            <p class="tr-summary" id="tr-summary"></p>
+          </div>
+
+          <div class="tr-block">
+            <div class="tr-block-h">The full reading <span>Dashboard</span></div>
+            <ul class="tr-reading" id="tr-reading"></ul>
+          </div>
+
+          <div class="tr-block">
+            <div class="tr-block-h">What this shows <span>under each panel</span></div>
+            <div class="tr-stmts" id="tr-statements"></div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <p class="tr-more-h">More detail, if you need it</p>
+
+    <!-- ------------------------------------------------ the rule families -->
+    <details class="card tr-card tr-fold">
+      <summary>What the rules read</summary>
+      <p class="tr-sub">Every threshold already exists in the code or in the calibration file.</p>
+      <div class="tr-tablewrap">
+        <table class="tr-table">
+          <thead><tr><th>Measurement</th><th>How it is worked out</th><th>The IF split</th></tr></thead>
+          <tbody>
+            <tr><td><b>Branch lean</b><br><span class="tr-muted">spatial, frequency, combined</span></td>
+                <td>The head&rsquo;s probability of AI-generated.</td>
+                <td>At or above 0.50 is <span class="tr-pill ai">AI-generated</span>, otherwise <span class="tr-pill hu">human-made</span>.</td></tr>
+            <tr><td><b>Final result</b></td>
+                <td>The output of the gate. It is only ever called &ldquo;the final result&rdquo; in the texts.</td>
+                <td>At or above 0.50 is AI-generated, otherwise human-made.</td></tr>
+            <tr><td><b>Agreement Value</b><br><span class="tr-muted">edges and texture</span></td>
+                <td>How much the spatial and frequency maps mark the same areas. The correlation of the two maps over the 49 areas, to 2 decimals.</td>
+                <td>0.50 or more, 0 up to 0.50, below 0.</td></tr>
+            <tr><td><b>Where the evidence sat</b><br><span class="tr-muted">every map</span></td>
+                <td>The entropy of the map against that map&rsquo;s median over the validation pictures.</td>
+                <td>Below the median is concentrated, otherwise spread.</td></tr>
+            <tr><td><b>Decay slope</b><br><span class="tr-muted">spectral</span></td>
+                <td>How fast the strength of fine detail drops off compared with coarse detail, against the 5th to 95th percentile of the human-made training pictures.</td>
+                <td>Inside the range, below it (faster), above it (slower).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="card tr-card tr-fold">
+      <summary>All wordings, rule by rule</summary>
+      <p class="tr-sub">Each family is one IF with all of its possible wordings.</p>
+
+      <div class="tr-fam">
+        <h4>1. Do the two branches mark the same areas?</h4>
+        <p class="tr-note">Edges and Texture only. The wording uses the Agreement Value of that feature.</p>
+        <div class="tr-rules" id="rules-agree"></div>
+      </div>
+
+      <div class="tr-fam">
+        <h4>2. Where did the evidence sit?</h4>
+        <p class="tr-note">Used for Image structural consistency, Spectral patterns and the Combined analysis, and under every map.</p>
+        <div class="tr-rules" id="rules-dist"></div>
+      </div>
+
+      <div class="tr-fam">
+        <h4>3. How did the source branches lean against the final result?</h4>
+        <p class="tr-note">A feature is read from one or two heads, and each head leans toward a class. The texts only say whether those heads leaned the same way as the final result. They do not say a feature supports or proves a class.</p>
+        <h5>Features read from two branches (Edges, Texture, Image structural consistency)</h5>
+        <div class="tr-rules" id="rules-conn2"></div>
+        <h5>Features read from one branch (Spectral patterns, Combined analysis)</h5>
+        <div class="tr-rules" id="rules-conn1"></div>
+      </div>
+
+      <div class="tr-fam">
+        <h4>4. Image structural consistency: the distribution sentence</h4>
+        <p class="tr-note">This feature has a map for each branch, so the sentence depends on whether the two flags agree.</p>
+        <div class="tr-rules" id="rules-struct"></div>
+      </div>
+
+      <div class="tr-fam">
+        <h4>5. Spectral patterns: the fade rate phrase</h4>
+        <p class="tr-note">Shown in the Spectral panel. It is not in the full reading or the forensic summary.</p>
+        <div class="tr-rules" id="rules-spec"></div>
+      </div>
+    </details>
+
+    <!-- ----------------------------------------------------- the texts -->
+    <details class="card tr-card tr-fold">
+      <summary>How the pieces make the three texts</summary>
+
+      <div class="tr-fam">
+        <h4>What this shows <span class="tr-where">under each panel</span></h4>
+        <div class="tr-formulas">
+          <div class="tr-formula"><b>Edges</b>
+            <span class="tr-chip a">1 Same areas</span><span class="tr-lit">, and</span><span class="tr-chip c">3 Two-branch connection</span><span class="tr-lit">.</span></div>
+          <div class="tr-formula"><b>Texture</b>
+            <span class="tr-chip a">1 Same areas</span><span class="tr-lit">, and</span><span class="tr-chip c">3 Two-branch connection</span><span class="tr-lit">.</span></div>
+          <div class="tr-formula"><b>Image structural consistency</b>
+            <span class="tr-chip d">4 Distribution sentence</span><span class="tr-chip c">3 Two-branch connection</span></div>
+          <div class="tr-formula"><b>Spectral patterns</b>
+            <span class="tr-chip s">5 Fade rate phrase</span><span class="tr-chip d">2 &ldquo;The evidence is &hellip;&rdquo;</span><span class="tr-chip c">3 One-branch connection (frequency)</span></div>
+          <div class="tr-formula"><b>Combined analysis</b>
+            <span class="tr-chip d">2 &ldquo;The evidence is &hellip;&rdquo;</span><span class="tr-chip c">3 One-branch connection (combined)</span></div>
+        </div>
+        <p class="tr-note">A piece with no input is left out. A statement with no pieces is not shown.</p>
+      </div>
+
+      <div class="tr-fam">
+        <h4>The full reading <span class="tr-where">Dashboard</span></h4>
+        <p class="tr-note">A bulleted list. The first bullet appears only when the heads did not all lean the way the final result did. Then one line per feature, using the same wording as its statement, with the first letter in lower case. The fade rate phrase is not part of the reading.</p>
+        <div class="tr-rules" id="rules-first"></div>
+        <div class="tr-formulas">
+          <div class="tr-formula"><b>Then</b>
+            <span class="tr-lit">Edges:</span><span class="tr-lit">Texture:</span><span class="tr-lit">Image structural consistency:</span><span class="tr-lit">Spectral patterns:</span><span class="tr-lit">Combined analysis:</span></div>
+        </div>
+      </div>
+
+      <div class="tr-fam">
+        <h4>The forensic summary <span class="tr-where">overlay and popup</span></h4>
+        <p class="tr-note">One paragraph of three sentences, built from the same measurements. The edges and texture sentence uses the rule in family 1.</p>
+        <h5>Sentence 1: which way each branch leaned</h5>
+        <div class="tr-rules" id="rules-sum1"></div>
+        <h5>Sentence 2: edges and texture</h5>
+        <p class="tr-note">See family 1. Both at the same level gives one wording. Different levels give the mixed wording.</p>
+        <h5>Sentence 3: where the evidence sat for the other features</h5>
+        <p class="tr-note">Image structural consistency is included only when both its branches carry the same flag. The other features are Spectral patterns and the Combined analysis.</p>
+        <div class="tr-rules" id="rules-sum3"></div>
+      </div>
+    </details>
+
+    <!-- ------------------------------------------- every lean combination -->
+    <details class="card tr-card tr-fold">
+      <summary>Every way the branches can lean</summary>
+      <p class="tr-sub">All 24 combinations of the three heads and the final result, with the two texts that depend only on them. The row matching &ldquo;Try it&rdquo; is highlighted.</p>
+      <div class="tr-tablewrap">
+        <table class="tr-table" id="tr-combos">
+          <thead><tr><th>Spatial</th><th>Frequency</th><th>Combined</th><th>Final result</th>
+            <th>First bullet of the full reading</th><th>First sentence of the summary</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+
+    <!-- ---------------------------------------------------- fixed texts -->
+    <details class="card tr-card tr-fold">
+      <summary>Texts that are fixed</summary>
+      <p class="tr-sub">These do not change with the picture, or change only by the measurement named.</p>
+      <div class="tr-tablewrap">
+        <table class="tr-table">
+          <thead><tr><th>Where</th><th>Wording</th><th>When</th></tr></thead>
+          <tbody>
+            <tr><td>Under each map</td>
+                <td><span class="tr-mono">Entropy Value: {value}</span><br>The evidence is concentrated in specific regions.<br>The evidence is spread across the image.</td>
+                <td>The sentence follows family 2. It needs a calibration file.</td></tr>
+            <tr><td>Combined tab, Edges and Texture</td>
+                <td><span class="tr-mono">Agreement Value: {value}</span><br>This shows whether the two branches marked the same areas, not whether they reached the same class.</td>
+                <td>Always</td></tr>
+            <tr><td>Combined tab, description</td>
+                <td>Where both branches marked this feature: the two maps, each standardised, multiplied area by area. Warmer areas are where both were high.</td>
+                <td>Always</td></tr>
+            <tr><td>Edge maps</td>
+                <td>Only the strongest edge responses are coloured.</td>
+                <td>When the heatmap is drawn</td></tr>
+            <tr><td>Edges, Combined tab map</td>
+                <td>Only the areas where both branches&rsquo; strongest edge responses overlap are coloured.</td>
+                <td>When the heatmap is drawn</td></tr>
+            <tr><td>Structure maps</td>
+                <td>Warmer areas are where the branch&rsquo;s features are most similar to those of the neighbouring areas.<br>Warmer areas are where the block&rsquo;s coarse pattern is most similar to those of the neighbouring blocks.</td>
+                <td>Spatial map, then frequency map</td></tr>
+            <tr><td>Structure panel</td>
+                <td>The two views measure different things, so they are not compared with each other.</td>
+                <td>Always</td></tr>
+            <tr><td>Spectral map</td>
+                <td>Warmer areas: largest departure from the human-made training fade rate.<br>Warmer areas: largest departure from the picture&rsquo;s own overall fade rate.</td>
+                <td>With a reference, then without</td></tr>
+            <tr><td>Combined analysis map</td>
+                <td>Warmer areas are where the fusion block&rsquo;s activation is highest.</td>
+                <td>Always</td></tr>
+            <tr><td>Combined tab, deletion test</td>
+                <td>The deletion test was run on the pixel-domain and the frequency-domain maps separately, not on this combined one, so there is no faithfulness result to report here.</td>
+                <td>Always</td></tr>
+            <tr><td>Gate box</td>
+                <td>All three branches reached the same conclusion.<br>The three branches did not all agree.</td>
+                <td>All three heads lean the same way, or not</td></tr>
+            <tr><td>Verdict strip</td>
+                <td><span class="tr-mono">{c}% confidence AI-generated</span><br><span class="tr-mono">{c}% confidence human-made</span></td>
+                <td>One per head</td></tr>
+            <tr><td>Map descriptions</td>
+                <td>
+                  <b>Edges, spatial:</b> Looks at where light and dark meet, the outlines and boundaries in the picture.<br>
+                  <b>Edges, frequency:</b> Looks at how sharply detail changes across the picture, which is where outlines show up.<br>
+                  <b>Texture, spatial:</b> Looks at how varied the surface detail is from place to place, such as brush marks or grain.<br>
+                  <b>Texture, frequency:</b> Looks at the balance of fine and coarse detail, which is what surface texture is made of.<br>
+                  <b>Structure, spatial:</b> Looks at whether neighbouring parts of the picture are drawn in a consistent way.<br>
+                  <b>Structure, frequency:</b> Looks at whether the coarse pattern of one area matches the areas next to it.<br>
+                  <b>Spectral:</b> Fine-detail fade rate in each area, against a reference rate.<br>
+                  <b>Combined analysis:</b> Looks at the two analyses combined, after the system has merged what each one found.
+                </td>
+                <td>Always</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <!-- ----------------------------------------------------- fallbacks -->
+    <details class="card tr-card tr-fold">
+      <summary>When an input is missing</summary>
+      <div class="tr-tablewrap">
+        <table class="tr-table">
+          <thead><tr><th>Situation</th><th>What happens to the text</th></tr></thead>
+          <tbody>
+            <tr><td>No calibration file</td><td>No distribution wording anywhere. The fade rate phrase is also left out.</td></tr>
+            <tr><td>A calibration file without a spectral reference</td><td>Only the fade rate phrase is left out.</td></tr>
+            <tr><td>A head is missing (an ablation checkpoint)</td><td>Its connection wording is left out. The branch sentences list only the heads present.</td></tr>
+            <tr><td>A feature has no maps</td><td>No statement and no line in the reading.</td></tr>
+            <tr><td>The deletion test is run</td><td>No sentence changes. Its result is shown only in its own panel.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tr-note">Numbers appear in only four places: the entropy line under a map, the Agreement Value in the Combined tab, the Sobel and local standard deviation dropdowns, and the Detailed numbers table.</p>
+    </details>
+
+  </main>
+
+  <script src="text-rules.js"></script>
+  <script src="footer.js" defer></script>
+</body>
+</html>

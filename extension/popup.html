@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>ArtifyAD</title>
+<link rel="icon" type="image/png" href="icons/icon32.png" />
+<style>
+@font-face{ font-family:'ArtifyAD Inter'; font-weight:100 900; font-display:swap; src:url('fonts/InterVariable.woff2') format('woff2'); }
+@font-face{ font-family:'ArtifyAD Grotesk'; font-weight:100 900; font-display:swap; src:url('fonts/SpaceGrotesk.woff2') format('woff2'); }
+@font-face{ font-family:'ArtifyAD Mono'; font-weight:100 900; font-display:swap; src:url('fonts/JetBrainsMono.woff2') format('woff2'); }
+html, body{ margin:0; background:#252b39; }
+body{ width:340px; }
+/* The panel styles below are shared with the on-page overlay in content.js. */
+
+.ap{
+  --panel:#252b39; --panel-2:#2c3342; --sunk:#1b2230; --line:#3a4152; --text:#e8edf5;
+  --soft:#c3cbda; --muted:#9aa6bb; --accent:#2bb6e6;
+  font-family:'ArtifyAD Inter','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  color:var(--text); font-size:13px; line-height:1.4; text-align:left;
+}
+.ap *, .ap *::before, .ap *::after{ box-sizing:border-box; margin:0; padding:0; font-family:inherit; }
+.ap [hidden]{ display:none !important; }
+.ap button{ font:inherit; }
+
+.ap-panel{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px; }
+
+/* header: logo and name on the left, close on the right */
+.ap-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+.ap-brand{ display:flex; align-items:center; gap:9px; font-weight:700; font-size:20px; letter-spacing:-.01em;
+  font-family:'ArtifyAD Grotesk','Space Grotesk','ArtifyAD Inter',sans-serif; color:var(--text); }
+.ap-logo{ height:22px; width:auto; color:var(--text); flex:none; }
+.ap-x{ width:28px; height:28px; border-radius:50%; flex:none; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:transparent; border:1.6px solid var(--muted); color:var(--muted); transition:.15s; }
+.ap-x:hover{ border-color:var(--text); color:var(--text); background:rgba(255,255,255,.06); }
+.ap-x svg{ width:11px; height:11px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; }
+
+/* two actions side by side */
+.ap-actions{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+.ap-btn{ height:38px; border-radius:9px; font-size:13px; font-weight:650; cursor:pointer; transition:.15s; }
+.ap-btn.solid{ background:var(--accent); color:#06222e; border:1px solid var(--accent); }
+.ap-btn.solid:hover{ filter:brightness(1.08); }
+.ap-btn.outline{ background:transparent; color:var(--text); border:1px solid #8a93a6; }
+.ap-btn.outline:hover{ background:rgba(232,237,245,.07); border-color:var(--text); }
+
+/* empty state: one big upload box */
+.ap-drop{ height:244px; border:2px dashed #4a5266; border-radius:12px; background:var(--sunk);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+  cursor:pointer; text-align:center; color:var(--soft); font-size:13px; transition:.15s; }
+.ap-drop svg{ width:34px; height:34px; fill:none; stroke:var(--accent); stroke-width:1.8;
+  stroke-linecap:round; stroke-linejoin:round; }
+.ap-drop u{ color:var(--text); text-underline-offset:2px; }
+.ap-drop:hover, .ap-drop.hover{ border-color:var(--accent); background:rgba(43,182,230,.07); }
+
+/* after a picture: view picker, picture, verdict */
+.ap-select-wrap{ position:relative; }
+.ap-select{ width:100%; height:36px; padding:0 36px 0 12px; border-radius:9px; cursor:pointer;
+  background:var(--panel-2); color:var(--text); border:1px solid var(--line);
+  font-size:13px; font-weight:600; -webkit-appearance:none; appearance:none; }
+.ap-select option{ background:var(--panel); color:var(--text); }
+.ap-chev{ position:absolute; right:12px; top:50%; width:14px; height:14px; margin-top:-7px; pointer-events:none;
+  fill:none; stroke:var(--soft); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.ap-stage{ margin-top:10px; height:244px; border-radius:12px; background:var(--sunk);
+  border:1px solid var(--line); display:flex; align-items:center; justify-content:center;
+  overflow:hidden; position:relative; }
+.ap-stage.hover{ border-color:var(--accent); }
+.ap-stage img{ max-width:100%; max-height:100%; object-fit:contain; display:none; }
+.ap-ph svg{ width:40px; height:40px; fill:none; stroke:var(--muted); stroke-width:1.6;
+  stroke-linecap:round; stroke-linejoin:round; display:block; }
+.ap-spin{ position:absolute; width:30px; height:30px; border-radius:50%; display:none;
+  border:3px solid rgba(255,255,255,.18); border-top-color:var(--accent); animation:ap-spin 1s linear infinite; }
+.ap-spin.active{ display:block; }
+@keyframes ap-spin{ to{ transform:rotate(360deg); } }
+
+.ap-verdict{ display:none; margin-top:10px; min-height:40px; padding:8px 12px; border-radius:9px;
+  align-items:center; justify-content:center; gap:10px; text-align:center;
+  font-weight:700; font-size:14px; border:1px solid; }
+.ap-verdict.show{ display:flex; }
+.ap-verdict.real{ background:rgba(34,197,94,.12); border-color:rgba(34,197,94,.45); color:#86efac; }
+.ap-verdict.ai{ background:rgba(239,68,68,.12); border-color:rgba(239,68,68,.45); color:#ffa3a3; }
+.ap-verdict.error{ background:#2a303d; border-color:var(--line); color:#ffb4b4; }
+.ap-pct{ font-family:'ArtifyAD Mono','JetBrains Mono',ui-monospace,Consolas,monospace; }
+
+.ap-why{ margin-top:9px; font-size:12.5px; line-height:1.5; color:var(--soft); text-align:left;
+  max-height:220px; overflow-y:auto; padding-right:4px; }
+.ap-why b{ color:var(--text); font-weight:700; display:block; margin-bottom:4px; }
+.ap-why .reading-list{ margin:0; padding-left:1.1em; }
+.ap-why .reading-list li{ margin:0 0 5px; }
+#reading-text{ text-align:justify; hyphens:auto; }
+.ap-why .ap-more{ display:block; margin-top:6px; font-size:11.5px; color:var(--muted); }
+.ap-note{ margin-top:6px; font-size:11px; line-height:1.45; color:var(--muted); text-align:center; }
+.ap-offline{ margin-top:9px; font-size:12.5px; color:var(--soft); text-align:center; }
+
+/* footer */
+/* remove the current picture and go back to the empty upload box */
+.ap-remove{ position:absolute; top:8px; right:8px; z-index:2; height:28px; padding:0 11px 0 9px;
+  display:inline-flex; align-items:center; gap:6px; cursor:pointer; border-radius:999px;
+  background:rgba(14,17,23,.78); border:1px solid var(--line); color:var(--text);
+  font-size:12px; font-weight:650; transition:.15s; }
+.ap-remove svg{ width:10px; height:10px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; }
+.ap-remove:hover{ background:rgba(239,68,68,.18); border-color:rgba(239,68,68,.6); color:#ffb4b4; }
+.ap-foot{ margin-top:12px; text-align:center; }
+.ap-foot .l1{ font-size:12.5px; font-weight:650; color:var(--text); }
+.ap-foot .l1 a{ color:var(--accent); font-weight:700; text-decoration:underline; text-underline-offset:2px; cursor:pointer; }
+.ap-foot .l2{ margin-top:5px; font-size:11.5px; font-style:italic; color:var(--muted); }
+
+.ap-panel.popup{ border:none; border-radius:0; }
+</style>
+</head>
+<body>
+<div class="ap ap-panel popup">
+  <div class="ap-head">
+    <div class="ap-brand"><svg class="ap-logo" viewBox="0 0 46 32" fill="currentColor" aria-hidden="true"><path d="M0.4,27 C0.2,12.5 8.6,0 20.6,0 C31,0 38.8,9 43.2,23.6 L41.6,24 C36.6,11.2 29.6,4.1 20.6,4.1 C12.2,4.1 7,12 6.8,21.6 Z"/><path d="M21.6,8 C23.2,10 24.6,12.8 26.6,17 C28.6,20.4 31,23.2 32.2,25.8 C32,27.8 30.6,29.8 29.3,31 C28.4,29.5 27.4,26.8 26.2,23.6 C25.1,20.4 24,17.6 22.3,14.6 C19.8,17.6 15.8,22 11.6,26.2 C8.8,28.9 6.2,31.2 3.2,31.6 C1.2,31.7 0.2,30 0.2,27 L0.4,21.6 C3,20.2 6.6,19.6 9,18.8 C13.4,16.4 17.8,12.4 21.6,8 Z"/><circle cx="44.9" cy="26.7" r="1.1"/></svg>ArtifyAD</div>
+    <button type="button" class="ap-x" id="close-btn" title="Close" aria-label="Close"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
+  </div>
+  <div class="ap-actions">
+    <button type="button" class="ap-btn solid" id="dashboard-btn">Dashboard</button>
+    <button type="button" class="ap-btn outline" id="upload-btn">Upload Photo</button>
+  </div>
+  <input type="file" id="file-input" accept="image/*" hidden />
+
+  <div class="ap-drop" id="dropzone" role="button" tabindex="0">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+    <div>Drag and drop or <u>Click to upload</u></div>
+  </div>
+
+  <div id="result-area" hidden>
+    <div class="ap-select-wrap">
+      <select id="view-select" class="ap-select" aria-label="What to show">
+        <option value="original">The picture on its own</option>
+        <option value="spatial">Spatial branch (summary)</option>
+        <option value="frequency">Frequency analysis (summary)</option>
+        <option value="fusion">Combined analysis</option>
+      </select>
+      <svg class="ap-chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4"/></svg>
+    </div>
+    <div class="ap-stage" id="stage">
+      <button type="button" class="ap-remove" id="remove-btn" title="Remove this picture"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>Remove</button>
+      <div class="ap-ph" id="placeholder"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><circle cx="9" cy="9" r="1.8"/><path d="M20.5 15.5 15 10l-9.5 10"/></svg></div>
+      <div class="ap-spin" id="spinner"></div>
+      <img id="img-original" alt="The picture being checked" />
+      <img id="img-heatmap" alt="Evidence map" />
+    </div>
+    <div class="ap-verdict" id="verdict"></div>
+    <div class="ap-why" id="reading" hidden><b>Forensic summary</b> <div id="reading-text"></div><span class="ap-more">The full reading is on the Dashboard.</span></div>
+    <p class="ap-note" id="viewnote" hidden></p>
+  </div>
+  <p class="ap-offline" id="offline" hidden>The system is currently offline.</p>
+
+  <div class="ap-foot">
+    <div class="l1">System had a wrong prediction? <a id="report-link">Report it here.</a></div>
+    <div class="l2" id="hint">Right-click an image on a page to analyze it here.</div>
+  </div>
+</div>
+<script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

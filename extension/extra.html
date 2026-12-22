@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="img-src 'self' data: https:; script-src 'self'; style-src 'self' 'unsafe-inline';" />
+  <title>ArtifyAD | Extra</title>
+  <link rel="icon" type="image/png" href="icons/icon32.png" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="extra.css" />
+  <link rel="stylesheet" href="theme-light.css" />
+  <script src="config.js"></script>
+  <script src="theme.js"></script>
+  <script src="footer.js" defer></script>
+</head>
+<body>
+  <div class="page-grid" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 46 32" fill="#fff" aria-hidden="true"><path d="M0.4,27 C0.2,12.5 8.6,0 20.6,0 C31,0 38.8,9 43.2,23.6 L41.6,24 C36.6,11.2 29.6,4.1 20.6,4.1 C12.2,4.1 7,12 6.8,21.6 Z"/><path d="M21.6,8 C23.2,10 24.6,12.8 26.6,17 C28.6,20.4 31,23.2 32.2,25.8 C32,27.8 30.6,29.8 29.3,31 C28.4,29.5 27.4,26.8 26.2,23.6 C25.1,20.4 24,17.6 22.3,14.6 C19.8,17.6 15.8,22 11.6,26.2 C8.8,28.9 6.2,31.2 3.2,31.6 C1.2,31.7 0.2,30 0.2,27 L0.4,21.6 C3,20.2 6.6,19.6 9,18.8 C13.4,16.4 17.8,12.4 21.6,8 Z"/><circle cx="44.9" cy="26.7" r="1.1"/></svg>
+      <span>ArtifyAD</span>
+    </div>
+    <nav class="site-nav" aria-label="Main">
+      <a href="dashboard.html">HOME</a>
+      <a href="batch.html">BATCH</a>
+      <a href="extra.html" aria-current="page">EXTRA</a>
+    </nav>
+  </header>
+
+  <main class="wrap wide">
+    <section class="card extra-card">
+      <div class="extra-head">
+        <h2>EXTRA</h2>
+        <p>Supporting pages for the detector: how the system works, how it is evaluated, and how to reach the researchers.</p>
+      </div>
+
+      <div class="extra-grid">
+        <a class="extra-tile" href="system.html">
+          <div class="extra-h">System</div>
+          <p>Look into the architecture. Block by block. This showcases the system diagram and details what each block produced.</p>
+          <span class="extra-go">See More <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+
+        <a class="extra-tile" href="block.html">
+          <div class="extra-h">Block Evaluation</div>
+          <p>Curious how it compares to other detection baselines? This section highlights and reports the performance and metrics of input images.</p>
+          <span class="extra-go">See More <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+
+        <a class="extra-tile" href="baseline-blocks.html">
+          <div class="extra-h">Baseline Blocks</div>
+          <p>The same block evaluation, with Lađević, Wolter or Man &amp; Cho as the system being measured. See how each baseline would answer the block-level problems.</p>
+          <span class="extra-go">See More <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+
+        <a class="extra-tile" href="block-sop1.html">
+          <div class="extra-h">Block Processing (ArtifyAD)</div>
+          <p>No baselines. No deletion test. Just the developed system. The same computation and evaluation can be seen here.</p>
+          <span class="extra-go">See More <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+
+        <a class="extra-tile" href="text-rules.html">
+          <div class="extra-h">Text Rules</div>
+          <p>See how the written results are assembled. The IF rules, every possible wording, and a live panel where you change the measurements and watch the text change.</p>
+          <span class="extra-go">See More <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+
+        <a class="extra-tile" href="contact.html">
+          <div class="extra-h">Contact</div>
+          <p>Want to report something? This section allows you to report a wrong prediction, raise a concern, or send a suggestion to the researchers.</p>
+          <span class="extra-go">See More <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

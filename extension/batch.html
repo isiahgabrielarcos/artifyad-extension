@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="img-src 'self' data: https:; script-src 'self'; style-src 'self' 'unsafe-inline';" />
+  <title>ArtifyAD | Batch</title>
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="batch.css" />
+  <link rel="stylesheet" href="batch-demo.css" />
+  <link rel="stylesheet" href="theme-light.css" />
+  <script src="config.js"></script>
+  <script src="theme.js"></script>
+  <script src="footer.js" defer></script>
+</head>
+<body>
+  <div class="page-grid" aria-hidden="true"></div>
+  <!-- Same blocking terms step as the Home page, same session key. A batch run
+       sends many more pictures than a single upload does, so arriving here
+       first must not skip the consent the Home page insists on. -->
+  <div class="modal-backdrop" id="terms-modal" role="dialog" aria-modal="true"
+       aria-labelledby="terms-title" hidden>
+    <div class="modal">
+      <h2 id="terms-title">Before You Use ArtifyAD</h2>
+      <div class="modal-warn">
+        <strong>This tool can be wrong.</strong>
+        It gives you a probability, not a certainty. A result is not proof of
+        who made a picture, and it should never be the only thing you rely on
+        for a decision that affects someone.
+      </div>
+      <div class="modal-body">
+        <p><strong>What happens to your images.</strong> Pictures you analyse are
+        sent over the internet to the ArtifyAD detection service. They are read once
+        to produce a result. They are not stored, not shared, and not used to
+        train anything.</p>
+        <p><strong>What this tool is for.</strong> It was built for education and
+        research, to help people look more closely at digital artwork. Please
+        only analyse pictures you have the right to use.</p>
+        <p><strong>Images from other websites.</strong> ArtifyAD does not control
+        and is not responsible for pictures fetched from elsewhere. Any
+        watermarks, credits or copyright stay with whoever made them.</p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="terms-decline">Close ArtifyAD</button>
+        <button class="btn-primary" id="terms-accept">I understand and accept</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Its own one-time notice. The Home page promises one file is read once;
+       this page reads many, so it makes that larger promise separately rather
+       than letting the single-file wording stand in for it. -->
+  <div class="modal-backdrop" id="batch-modal" role="dialog" aria-modal="true"
+       aria-labelledby="batch-modal-title" hidden>
+    <div class="modal modal-sm">
+      <h2 id="batch-modal-title">Before You Upload&hellip;</h2>
+      <div class="modal-body">
+        <p>Every picture you choose is sent over the internet to the ArtifyAD
+        detection service, read once, and not kept after the analysis.</p>
+        <p>If you choose a .zip, it is unpacked in memory and is never written to a disk.</p>
+        <p>Please do note that a batch takes a while when run, and how long depends
+        on the server. You can always pause or stop at any point.</p>
+        <p class="modal-note"><em>You will only see this message once.</em></p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="batch-cancel">Cancel</button>
+        <button class="btn-primary" id="batch-continue">Choose Files</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shown when the explanation check is switched on: what it does and how
+       long it will take for the pictures added now. -->
+  <div class="modal-backdrop" id="del-modal" role="dialog" aria-modal="true"
+       aria-labelledby="del-modal-title" hidden>
+    <div class="modal modal-sm">
+      <h2 id="del-modal-title">Turn on the explanation check?</h2>
+      <div class="modal-body">
+        <p>For every picture, ArtifyAD hides the 49 areas of a 7&times;7 grid one at
+        a time and watches how fast its answer weakens. It does this two ways:</p>
+        <ul class="modal-list">
+          <li><strong>Targeted:</strong> the areas each signal points at are hidden first.</li>
+          <li><strong>Random:</strong> the same areas in a random order, averaged over three tries.</li>
+        </ul>
+        <p>If hiding the targeted areas weakens the answer faster than hiding random
+        ones, that signal pointed at what really mattered. All eight signals are
+        tested on every picture.</p>
+        <p class="modal-note">It takes much longer than the detection alone. It runs after every
+        picture is checked, and you can switch it off at any time.</p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="del-cancel">Keep it off</button>
+        <button class="btn-primary" id="del-confirm">Turn it on</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 46 32" fill="#fff" aria-hidden="true"><path d="M0.4,27 C0.2,12.5 8.6,0 20.6,0 C31,0 38.8,9 43.2,23.6 L41.6,24 C36.6,11.2 29.6,4.1 20.6,4.1 C12.2,4.1 7,12 6.8,21.6 Z"/><path d="M21.6,8 C23.2,10 24.6,12.8 26.6,17 C28.6,20.4 31,23.2 32.2,25.8 C32,27.8 30.6,29.8 29.3,31 C28.4,29.5 27.4,26.8 26.2,23.6 C25.1,20.4 24,17.6 22.3,14.6 C19.8,17.6 15.8,22 11.6,26.2 C8.8,28.9 6.2,31.2 3.2,31.6 C1.2,31.7 0.2,30 0.2,27 L0.4,21.6 C3,20.2 6.6,19.6 9,18.8 C13.4,16.4 17.8,12.4 21.6,8 Z"/><circle cx="44.9" cy="26.7" r="1.1"/></svg>
+      <span>ArtifyAD</span>
+    </div>
+    <nav class="site-nav" aria-label="Main">
+      <a href="dashboard.html">HOME</a>
+      <a href="batch.html" aria-current="page">BATCH</a>
+      <a href="extra.html">EXTRA</a>
+    </nav>
+  </header>
+
+  <main class="wrap wide">
+
+    <section class="page-hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-left">
+        <div class="hero-eyebrow"><span class="hero-dot" aria-hidden="true"></span>ArtifyAD / Batch processing</div>
+        <h1 class="hero-title">Batch Check</h1>
+        <div class="hero-scan" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="hero-right">
+        <p class="hero-lead">Check a whole set of pictures in one go.</p>
+        <p>ArtifyAD goes through them one by one, keeps score of how many it gets
+        right, and can test whether the areas it points at really drove each answer.</p>
+        <ol class="hero-steps">
+          <li><span>1</span>Add pictures</li>
+          <li><span>2</span>Run</li>
+          <li><span>3</span>Read the results</li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="setup-grid">
+
+      <!-- --------------------------------------------------- 1. pictures -->
+      <section class="card step-card">
+        <div class="step-title"><span class="step-n">1</span><h3>Add Pictures</h3></div>
+
+        <div class="dropbox" id="dropbox">
+          <svg class="dropbox-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V5m0 0-4 4m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="dropbox-main">Drop images, a folder or a .zip here</div>
+          <div class="dropbox-sub">or choose them</div>
+          <div class="dropbox-fmt">JPG, PNG or WEBP, on their own, in a folder, or in a .zip</div>
+          <div class="btn-row center">
+            <button class="chip" id="btn-files"><svg class="chip-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16 15 11l-8.5 8.5"/></svg>Images</button>
+            <button class="chip" id="btn-folder"><svg class="chip-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>Folder</button>
+            <button class="chip" id="btn-zip"><svg class="chip-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4.5 4.5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-13.5a2 2 0 0 1 2-2z"/><path d="M11 3.5v2M11 7.5v2M11 11.5v2"/><rect x="9.5" y="14.5" width="3" height="3.5" rx=".8"/></svg>.zip</button>
+            <button class="chip ghost clear-btn" id="btn-clear"><svg class="chip-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v2M6.5 7l.8 11.6A2 2 0 0 0 9.3 20.5h5.4a2 2 0 0 0 2-1.9L17.5 7M10.5 11v5.5M13.5 11v5.5"/></svg>Clear</button>
+          </div>
+          <input type="file" id="in-files" accept="image/*" multiple hidden />
+          <input type="file" id="in-folder" webkitdirectory directory multiple hidden />
+          <input type="file" id="in-zip" accept=".zip,application/zip" hidden />
+        </div>
+
+        <div class="queue-strip">
+          <div class="qs"><span class="qs-val" id="q-total">0</span><span class="qs-label">Images</span></div>
+          <div class="qs"><span class="qs-val" id="q-ai">0</span><span class="qs-label"><i class="qs-dot ai"></i>AI-generated</span></div>
+          <div class="qs"><span class="qs-val" id="q-human">0</span><span class="qs-label"><i class="qs-dot human"></i>Human-made</span></div>
+          <div class="qs"><span class="qs-val" id="q-unlab">0</span><span class="qs-label"><i class="qs-dot none"></i>Unlabeled</span></div>
+        </div>
+        <div class="notice" id="queue-note" hidden></div>
+
+        <p class="hint"><svg class="hint-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg><span>To mark each result right or wrong, kindly put pictures in folders
+        named <code class="mark">AI</code> and <code class="mark">HUMAN</code>, or add a <code class="mark">labels.csv</code>.
+        Regardless, pictures that are unlabeled are still checked.</span></p>
+      </section>
+
+      <!-- ------------------------------------------------------ 2. run -->
+      <section class="card step-card run-card">
+        <div class="step-title"><span class="step-n">2</span><h3>Run</h3>
+          <button type="button" class="rbtn rbtn-violet rbtn-sm push" id="btn-export" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+            <span class="lbl">Export results</span>
+          </button>
+        </div>
+
+        <div class="run-btns">
+          <button type="button" class="rbtn rbtn-start" id="btn-start" disabled>
+            <span class="lbl">Start</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" class="fill"/></svg>
+          </button>
+          <button type="button" class="rbtn rbtn-pause" id="btn-pause" disabled>
+            <span class="lbl">Pause</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="ic-pause"><rect x="6" y="4.5" width="4" height="15" rx="1" class="fill"/><rect x="14" y="4.5" width="4" height="15" rx="1" class="fill"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="ic-play" hidden><path d="M7 4.5v15l12-7.5z" class="fill"/></svg>
+          </button>
+          <button type="button" class="rbtn rbtn-stop" id="btn-stop" disabled>
+            <span class="lbl">Stop</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="5.5" width="13" height="13" rx="2" class="fill"/></svg>
+          </button>
+          <button type="button" class="rbtn rbtn-violet" id="btn-reset" hidden>
+            <span class="lbl">Reset</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.34-5.66"/><path d="M4 4v5h5"/></svg>
+          </button>
+        </div>
+
+        <div class="prog-block">
+          <div class="prog-cap-row">
+            <div class="prog-cap">Detection <span class="cap-sep" aria-hidden="true">&middot;</span> <span class="cap-count" id="prog-count">0 / 0</span></div>
+            <span class="state-pill idle" id="prog-state">Nothing added yet</span>
+          </div>
+          <div class="pbar" role="progressbar" aria-label="Detection progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog-track">
+            <div class="pbar-fill" id="prog-bar"></div>
+            <svg class="pbar-lens" id="prog-lens" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5"/></svg>
+            <span class="pbar-pct" id="prog-pct">0%</span>
+          </div>
+          <div class="run-meta">
+            <span>Per picture <b id="prog-per">&mdash;</b></span>
+          </div>
+        </div>
+
+        <div class="prog-block" id="prog-del-wrap" hidden>
+          <div class="prog-cap-row">
+            <div class="prog-cap">Explanation check <span class="cap-sep" aria-hidden="true">&middot;</span> <span class="cap-count" id="prog-del-count">0 / 0</span></div>
+          </div>
+          <div class="pbar del" role="progressbar" aria-label="Explanation check progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog-del-track">
+            <div class="pbar-fill" id="prog-bar-del"></div>
+            <span class="pbar-pct" id="prog-del-pct">0%</span>
+          </div>
+          <div class="run-meta">
+            <span>Per picture <b id="prog-del-per">&mdash;</b></span>
+          </div>
+        </div>
+
+        <div class="run-tally" aria-live="polite">
+          <div class="rt good"><span class="rt-n" id="rt-right">0</span><span class="rt-l">Correct</span></div>
+          <div class="rt bad"><span class="rt-n" id="rt-wrong">0</span><span class="rt-l">Wrong</span></div>
+          <div class="rt none"><span class="rt-n" id="rt-none">0</span><span class="rt-l">Not scored</span></div>
+        </div>
+
+        <div class="now-row" id="now-row" hidden>
+          <span class="now-label" id="now-label">Checking</span>
+          <span class="now-name" id="now-name"></span>
+        </div>
+        <div class="notice err" id="run-error" hidden></div>
+
+        <label class="del-switch" for="opt-deletion">
+          <input type="checkbox" id="opt-deletion" />
+          <span class="tgl" aria-hidden="true"></span>
+          <span class="tgl-text">
+            <strong>Explanation Check</strong>
+            <span class="tgl-sub">Also tests whether the areas each signal points at really
+            drove the answer. Takes much longer than detection alone.</span>
+          </span>
+        </label>
+      </section>
+    </div>
+
+    <!-- ------------------------------------------------------- results -->
+    <section class="card live-card analysis-card is-empty" id="card-analysis">
+      <div class="live-head">
+        <div>
+          <div class="head-title"><span class="step-n">3</span><h3>Analysis Results</h3></div>
+          <p class="card-sub">The confusion matrix in this section details the results from the batch run conducted.</p>
+        </div>
+        <div class="live-dot" id="dot-1" title="Running"></div>
+      </div>
+
+      <div class="empty-hint" id="analysis-empty">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5m0 0-4 4m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>
+        <span>Add pictures and press <b>Start</b>. The matrix fills in as each picture is checked.</span>
+      </div>
+      <div class="cm-wrap">
+        <table class="cm-table">
+          <tr>
+            <td class="cm-corner"></td>
+            <th class="cm-h cm-top" colspan="2">Prediction</th>
+            <td class="cm-pad"></td>
+          </tr>
+          <tr>
+            <td class="cm-corner"></td>
+            <th class="cm-h">Human-made</th>
+            <th class="cm-h">AI-generated</th>
+            <td class="cm-pad"></td>
+          </tr>
+          <tr>
+            <th class="cm-h side">Actually Human-made</th>
+            <td class="cm-box good" id="cm-tn"><span class="cm-n">0</span><span class="cm-t">Correct</span></td>
+            <td class="cm-box bad" id="cm-fp"><span class="cm-n">0</span><span class="cm-t">Wrongly flagged</span></td>
+            <td class="cm-pad"></td>
+          </tr>
+          <tr>
+            <th class="cm-h side">Actually AI-generated</th>
+            <td class="cm-box bad" id="cm-fn"><span class="cm-n">0</span><span class="cm-t">Missed</span></td>
+            <td class="cm-box good" id="cm-tp"><span class="cm-n">0</span><span class="cm-t">Correct</span></td>
+            <td class="cm-pad"></td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- The confusion matrix above is always shown. The five scores are held
+           back on the advisor's advice, behind a real button (reachable by
+           keyboard and screen readers) drawn as a plain rule. batch.js still
+           computes and writes every value. -->
+      <button type="button" class="rule-toggle" id="perf-toggle"
+              aria-expanded="false" aria-controls="perf-reveal"
+              aria-label="Show accuracy, precision, recall, F1 and AUC-ROC"><span class="rule-line"></span></button>
+
+      <div id="perf-reveal" hidden>
+        <div class="stat-strip six">
+          <div class="stat"><div class="stat-label">ACCURACY</div><div class="stat-val" id="m-acc">-</div></div>
+          <div class="stat"><div class="stat-label">PRECISION</div><div class="stat-val" id="m-prec">-</div></div>
+          <div class="stat"><div class="stat-label">RECALL</div><div class="stat-val" id="m-rec">-</div></div>
+          <div class="stat"><div class="stat-label">F1-SCORE</div><div class="stat-val" id="m-f1">-</div></div>
+          <div class="stat"><div class="stat-label">AUC-ROC</div><div class="stat-val" id="m-auc">-</div></div>
+          <div class="stat"><div class="stat-label">PICTURES SCORED</div><div class="stat-val" id="m-n">0</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------- explanation check -->
+    <section class="card live-card explain-card">
+      <div class="live-head">
+        <div>
+          <div class="card-eyebrow">Signals / Targeted vs Random</div>
+          <h3>Explanation Check</h3>
+          <p class="card-sub">Hiding the areas a signal points at should change the answer more than hiding random areas.</p>
+          <p class="card-sub saved-note" id="saved-note" hidden></p>
+        </div>
+        <div class="live-dot" id="dot-2" title="Running"></div>
+      </div>
+
+      <!-- "Tested before release" is hidden. The unmarked button in this card's
+           lower right corner shows or hides it. -->
+      <div class="faith-table hide-study" id="faith-table">
+        <div class="faith-head">
+          <span>Signal</span>
+          <span>Tested before release</span>
+          <span>On your pictures</span>
+          <span class="num">Average Faithfulness</span>
+        </div>
+        <div id="faith-rows" class="faith-rows">
+          <p class="muted">Run a batch to fill this in.</p>
+        </div>
+      </div>
+      <p id="faith-source" hidden></p>
+      <div class="faith-legend">
+        <span><i class="sw pass"></i>Faithful</span>
+        <span><i class="sw inc"></i>Inconclusive</span>
+        <span><i class="sw idle"></i>Waiting</span>
+      </div>
+      <button type="button" class="study-toggle" id="study-toggle" aria-pressed="false"
+              aria-label="Show the Tested before release column"></button>
+    </section>
+
+    <!-- ---------------------------------------------------------- table -->
+    <section class="card results-card">
+      <h3>Results by Picture</h3>
+      <p class="card-sub rbp-sub">Every picture you added, in the order it was checked.
+        <span id="exp-hint-off"><a href="#" class="inline-link" id="exp-turn-on">Turn on the
+        <b>Explanation Check</b></a> to fill in <b>Targeted</b>, <b>Random</b> and <b>Faithfulness</b>.</span>
+        <span id="exp-hint-on" hidden>The <b>Explanation Check</b> is on, so <b>Targeted</b>,
+        <b>Random</b> and <b>Faithfulness</b> fill in after each picture is checked.</span></p>
+      <div class="table-scroll">
+        <table class="res-table">
+          <thead>
+            <tr>
+              <th class="num">#</th><th>Picture</th><th class="mid">Actual</th><th class="mid">Prediction</th>
+              <th class="num">AI chance</th><th class="mid">Correct</th>
+              <th class="num" title="How much the answer fell when the areas this signal points at were hidden. Lower means the signal found what mattered. Expand a row for all eight signals.">Targeted</th>
+              <th class="num" title="How much the answer fell when random areas of the same size were hidden, averaged over three tries.">Random</th>
+              <th class="num" title="Random minus targeted. Positive means the pointed-at areas mattered more.">Faithfulness</th>
+              <th class="num" title="How long the picture took to check, in milliseconds (1000 ms = 1 second)">Time</th>
+            </tr>
+          </thead>
+          <tbody id="res-body">
+            <tr class="empty-row"><td colspan="10">No pictures yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="zipread.js" defer></script>
+  <script src="batch.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "ArtifyAD demo set for the Block evaluation page",
+  "pictures": "PROVENANCE.csv",
+  "labels": "labels.csv",
+  "baselines": [
+    "baselines/predictions_ladevic2024.csv",
+    "baselines/predictions_wolter2022.csv",
+    "baselines/predictions_mancho2026.csv"
+  ]
+}

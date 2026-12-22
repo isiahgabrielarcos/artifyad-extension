@@ -1,0 +1,12 @@
+/* The saved-result note and the demo-sample tag, used by both Batch pages, plus
+   the demo page's chip. Kept out of batch.css so the Batch page's own
+   stylesheet stays as it is in the main branch. */
+.saved-note{ margin-top:6px; font-size:12.5px; color:var(--muted); }
+
+/* demo sample values: never mistakable for measurements */
+.saved-note.has-sample{ color:var(--text); border-left:3px solid #eab308; padding-left:10px; }
+.fai-tag.smp{ color:#f6d66b; opacity:1; }
+
+/* "Try demo": same chip, with an accent so it reads as a shortcut */
+.chip.demo-chip{ color:var(--accent); }
+.chip.demo-chip .chip-ic{ fill:currentColor; stroke:none; }

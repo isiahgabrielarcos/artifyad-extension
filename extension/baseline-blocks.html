@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="img-src 'self' data: https:; script-src 'self'; style-src 'self' 'unsafe-inline';" />
+  <title>ArtifyAD | Baseline blocks</title>
+  <link rel="icon" type="image/png" href="icons/icon32.png" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="batch.css" />
+  <link rel="stylesheet" href="block.css" />
+  <link rel="stylesheet" href="baseline-blocks.css" />
+  <link rel="stylesheet" href="theme-light.css" />
+  <script src="config.js"></script>
+  <script src="theme.js"></script>
+  <script src="footer.js" defer></script>
+</head>
+<body>
+  <div class="page-grid" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 46 32" fill="#fff" aria-hidden="true"><path d="M0.4,27 C0.2,12.5 8.6,0 20.6,0 C31,0 38.8,9 43.2,23.6 L41.6,24 C36.6,11.2 29.6,4.1 20.6,4.1 C12.2,4.1 7,12 6.8,21.6 Z"/><path d="M21.6,8 C23.2,10 24.6,12.8 26.6,17 C28.6,20.4 31,23.2 32.2,25.8 C32,27.8 30.6,29.8 29.3,31 C28.4,29.5 27.4,26.8 26.2,23.6 C25.1,20.4 24,17.6 22.3,14.6 C19.8,17.6 15.8,22 11.6,26.2 C8.8,28.9 6.2,31.2 3.2,31.6 C1.2,31.7 0.2,30 0.2,27 L0.4,21.6 C3,20.2 6.6,19.6 9,18.8 C13.4,16.4 17.8,12.4 21.6,8 Z"/><circle cx="44.9" cy="26.7" r="1.1"/></svg>
+      <span>ArtifyAD</span>
+    </div>
+    <nav class="site-nav" aria-label="Main">
+      <a href="dashboard.html">HOME</a>
+      <a href="batch.html">BATCH</a>
+      <a href="extra.html" aria-current="page">EXTRA</a>
+    </nav>
+  </header>
+
+  <main class="wrap wide">
+
+    <section class="page-hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-left">
+        <div class="hero-eyebrow"><span class="hero-dot" aria-hidden="true"></span><a class="eyebrow-link" href="extra.html">ArtifyAD / Extra</a>&nbsp;/ Baseline blocks</div>
+        <h1 class="hero-title">Baseline Blocks</h1>
+        <div class="hero-scan" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="hero-right">
+        <p class="hero-lead">How each baseline answers the block-level problems.</p>
+        <p>The same partition and the same statistics as the Block Evaluation page, with a
+        <strong>baseline as the system being measured</strong>. Its scores come from its own
+        terminal tool, so every number here is that baseline's, on your pictures.</p>
+        <ol class="hero-steps">
+          <li><span>1</span>Add predictions</li>
+          <li><span>2</span>Choose a baseline</li>
+          <li><span>3</span>Run</li>
+          <li><span>4</span>Read the results</li>
+        </ol>
+        <div class="status-chips" aria-live="polite">
+          <button type="button" class="status-chip" id="chip-server" title="Check the detector again">
+            <i class="dot"></i><span>Detector: checking</span>
+          </button>
+          <span class="status-chip" id="chip-sys"><i class="dot"></i><span>No systems</span></span>
+          <span class="status-chip" id="chip-prov"><i class="dot"></i><span>Class-only strata</span></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="sop-band" aria-label="The four specific problems, for a baseline">
+      <div class="sop-card m"><b>SOP 1</b><span>What the baseline's performance is</span><em>reported</em></div>
+      <div class="sop-card t"><b>SOP 2</b><span>Does it differ from the other systems</span><em>tested, same blocks</em></div>
+      <div class="sop-card na"><b>SOP 3</b><span>Faithfulness values</span><em>not applicable: no evidence channels</em></div>
+      <div class="sop-card na"><b>SOP 4</b><span>Targeted vs random deletion</span><em>not applicable: no evidence channels</em></div>
+    </div>
+
+    <div class="setup-grid three">
+
+      <!-- ------------------------------------------------- 1. predictions -->
+      <section class="card step-card" id="step-pred">
+        <div class="step-title"><span class="step-n">1</span><h3>Add Predictions</h3></div>
+
+        <div class="dropbox" id="dz-pred" tabindex="0" role="button"
+             aria-label="Drop prediction files here, or press Enter to choose them">
+          <svg class="dropbox-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M9 13h6M9 17h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <div class="dropbox-main">Drop <code class="mark">predictions_*.csv</code> here</div>
+          <div class="dropbox-sub">one per system, plus an optional <code class="mark">PROVENANCE.csv</code></div>
+          <div class="btn-row center">
+            <button type="button" class="chip" id="btn-pick"><svg class="chip-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Choose CSVs</button>
+            <button type="button" class="chip ghost clear-btn" id="btn-clear" disabled><svg class="chip-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v2M6.5 7l.8 11.6A2 2 0 0 0 9.3 20.5h5.4a2 2 0 0 0 2-1.9L17.5 7M10.5 11v5.5M13.5 11v5.5"/></svg>Remove all</button>
+          </div>
+          <div class="dropbox-fmt">Columns <code class="mark">path,label,prob_ai</code>, as the terminal tools write them</div>
+        </div>
+        <input type="file" id="f-pred" accept=".csv" multiple hidden />
+
+        <button type="button" class="demo-btn" id="btn-demo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+          <span><strong>Load the demo predictions</strong><small>The three baselines and ArtifyAD on the 200 demo pictures</small></span>
+        </button>
+
+        <div class="notice" id="pred-note" hidden></div>
+        <div class="sys-list" id="sys-list"></div>
+
+        <details class="cmd-box">
+          <summary>Make a file from your own pictures</summary>
+          <p>Each baseline has a terminal tool. Run it on a folder or a .zip, then drop the CSV here:</p>
+          <pre class="cmd">python tools/ladevic.py pictures/ --csv predictions_ladevic2024.csv
+python tools/wolter.py  pictures/ --csv predictions_wolter2022.csv
+python tools/mancho.py  pictures/ --csv predictions_mancho2026.csv</pre>
+          <p>Add <code class="mark">--blocks</code> to get the same block report in the terminal.
+          For ArtifyAD, export the Batch page's results.</p>
+        </details>
+      </section>
+
+      <!-- ----------------------------------------------------- 2. choose -->
+      <section class="card step-card" id="step-pick">
+        <div class="step-title"><span class="step-n">2</span><h3>Choose a Baseline</h3></div>
+        <p class="pick-l">System being measured</p>
+        <div class="sys-pick" id="subject-list" role="radiogroup" aria-label="System being measured">
+          <div class="empty-mini">Load predictions first.</div>
+        </div>
+        <p class="pick-l">Compared with, for SOP 2</p>
+        <div class="sys-checks" id="compare-list">
+          <div class="empty-mini">The other loaded systems appear here.</div>
+        </div>
+        <p class="hint"><svg class="hint-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg><span>Every system is scored on the
+          <b>same pictures and the same blocks</b>. A picture missing from any chosen file is left out of all of them.</span></p>
+      </section>
+
+      <!-- ------------------------------------------------------- 3. run -->
+      <section class="card step-card run-card" id="step-run">
+        <div class="step-title"><span class="step-n">3</span><h3>Run</h3></div>
+
+        <div class="set-grid">
+          <label class="blk-num">
+            <span class="blk-label">Blocks (k)</span>
+            <input type="text" id="f-k" value="auto" inputmode="numeric" />
+          </label>
+          <label class="blk-num">
+            <span class="blk-label">Partition seed</span>
+            <input type="number" id="f-seed" value="4000" />
+          </label>
+        </div>
+        <p class="set-note"><code class="mark">auto</code> picks k from the number of pictures, up to the 20
+          Chapter 3 specifies. Same seed, same blocks as the Block Evaluation page.</p>
+
+        <div class="run-btns">
+          <button type="button" class="rbtn rbtn-start" id="btn-start" disabled>
+            <span class="lbl">Start</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" class="fill"/></svg>
+          </button>
+          <button type="button" class="rbtn rbtn-violet" id="btn-all" disabled>
+            <span class="lbl">All baselines</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="4.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+          </button>
+        </div>
+        <p class="run-why" id="start-why">Load predictions first.</p>
+
+        <div class="prog-block">
+          <div class="prog-cap-row"><div class="prog-cap">Partitioning and testing</div></div>
+          <div class="pbar" role="progressbar" aria-label="Run progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="run-track">
+            <div class="pbar-fill" id="run-bar"></div>
+            <span class="pbar-pct" id="run-pct">0%</span>
+          </div>
+          <div class="run-meta"><span id="progress">No run yet.</span></div>
+        </div>
+        <div class="notice err" id="run-error" hidden></div>
+        <div class="notice" id="k-note" hidden></div>
+
+        <div class="export-row">
+          <button type="button" class="rbtn rbtn-violet rbtn-sm" id="btn-export" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+            <span class="lbl">Export JSON</span>
+          </button>
+          <button type="button" class="rbtn rbtn-violet rbtn-sm" id="btn-export-csv" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 10h17M3.5 15h17M10 4.5v15"/></svg>
+            <span class="lbl">Export blocks CSV</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ------------------------------------------------------------ results -->
+    <section class="card live-card results-panel" id="card-results">
+      <div class="live-head">
+        <div>
+          <div class="head-title"><span class="step-n">4</span><h3>Results <span class="subject-tag" id="subject-tag"></span></h3></div>
+          <p class="card-sub">Computed inside the blocks, by the same code as the Block Evaluation page. <b>All baselines</b> fills the overview with every baseline side by side.</p>
+        </div>
+      </div>
+
+      <div class="sum-strip">
+        <button type="button" class="sum-tile" data-tab="sop1"><span class="sum-l">Pictures</span><span class="sum-v" id="sum-n">&mdash;</span><span class="sum-s" id="sum-n-s">&nbsp;</span></button>
+        <button type="button" class="sum-tile" data-tab="blocks"><span class="sum-l">Blocks</span><span class="sum-v" id="sum-k">&mdash;</span><span class="sum-s" id="sum-k-s">&nbsp;</span></button>
+        <button type="button" class="sum-tile" data-tab="sop1"><span class="sum-l">Accuracy</span><span class="sum-v" id="sum-acc">&mdash;</span><span class="sum-s">block mean</span></button>
+        <button type="button" class="sum-tile" data-tab="sop1"><span class="sum-l">Precision</span><span class="sum-v" id="sum-prec">&mdash;</span><span class="sum-s">block mean</span></button>
+        <button type="button" class="sum-tile" data-tab="sop1"><span class="sum-l">Recall</span><span class="sum-v" id="sum-rec">&mdash;</span><span class="sum-s">block mean</span></button>
+        <button type="button" class="sum-tile" data-tab="sop2"><span class="sum-l">SOP 2</span><span class="sum-v" id="sum-s2">&mdash;</span><span class="sum-s" id="sum-s2-s">&nbsp;</span></button>
+        <button type="button" class="sum-tile" data-tab="sop34"><span class="sum-l">SOP 3 &amp; 4</span><span class="sum-v dim-v">n/a</span><span class="sum-s">no evidence channels</span></button>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Results">
+        <button type="button" class="tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview"><i class="tab-dot" id="dot-overview"></i>Overview</button>
+        <button type="button" class="tab" role="tab" id="tab-sop1" aria-controls="panel-sop1" aria-selected="false" tabindex="-1" data-tab="sop1"><i class="tab-dot" id="dot-sop1"></i>SOP 1</button>
+        <button type="button" class="tab" role="tab" id="tab-blocks" aria-controls="panel-blocks" aria-selected="false" tabindex="-1" data-tab="blocks"><i class="tab-dot" id="dot-blocks"></i>Blocks</button>
+        <button type="button" class="tab" role="tab" id="tab-sop2" aria-controls="panel-sop2" aria-selected="false" tabindex="-1" data-tab="sop2"><i class="tab-dot" id="dot-sop2"></i>SOP 2</button>
+        <button type="button" class="tab" role="tab" id="tab-sop34" aria-controls="panel-sop34" aria-selected="false" tabindex="-1" data-tab="sop34"><i class="tab-dot none"></i>SOP 3 &amp; 4</button>
+        <button type="button" class="tab" role="tab" id="tab-method" aria-controls="panel-method" aria-selected="false" tabindex="-1" data-tab="method"><i class="tab-dot none"></i>How it works</button>
+      </div>
+
+      <div class="tab-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="sop-head"><div>
+          <div class="sop-tag">EVERY SYSTEM, SAME BLOCKS</div>
+          <h3>How the baselines compare</h3>
+        </div></div>
+        <p class="sop-q">SOP 1 for every loaded system on the same partition, then each baseline's
+          accuracy against every other system (SOP 2, two-sided, Bonferroni within each baseline's family).</p>
+        <div id="overview-body" class="sop-body"><div class="empty-state"><b>No overview yet.</b> Load predictions, then press <b>All baselines</b>.</div></div>
+      </div>
+
+      <div class="tab-panel" id="panel-sop1" role="tabpanel" aria-labelledby="tab-sop1" hidden>
+        <div class="sop-head"><div>
+          <div class="sop-tag">SPECIFIC PROBLEM 1 (MEASUREMENT)</div>
+          <h3>What is the baseline's classification performance?</h3>
+        </div></div>
+        <p class="sop-q">Block mean, standard deviation and 95% confidence interval. No hypothesis, no test.</p>
+        <div id="sop1-body" class="sop-body"><div class="empty-state"><b>No results yet.</b> Choose a baseline in step 2, then press Start.</div></div>
+      </div>
+
+      <div class="tab-panel" id="panel-blocks" role="tabpanel" aria-labelledby="tab-blocks" hidden>
+        <div class="sop-head"><div>
+          <div class="sop-tag">THE PARTITION</div>
+          <h3 id="blocks-title">The blocks</h3>
+        </div></div>
+        <p class="sop-q">Each row is one block: its composition and the baseline's three metrics inside it.</p>
+        <div class="table-scroll">
+          <table class="res-table" id="blocks-table">
+            <thead><tr>
+              <th>Block</th><th>Images</th><th>AI</th><th>Human</th>
+              <th>Accuracy</th><th>Precision</th><th>Recall</th>
+            </tr></thead>
+            <tbody id="blocks-body"><tr class="empty-row"><td colspan="7">No run yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-sop2" role="tabpanel" aria-labelledby="tab-sop2" hidden>
+        <div class="sop-head"><div>
+          <div class="sop-tag">SPECIFIC PROBLEM 2, FROM THE BASELINE'S SIDE</div>
+          <h3>Does the baseline differ from the other systems?</h3>
+        </div></div>
+        <p class="sop-q">Paired-samples t-test, two-sided, on the block values. Difference = the measured baseline
+          minus the other system; positive favours the baseline.</p>
+        <div id="sop2-body" class="sop-body"><div class="empty-state"><b>Needs another system.</b> Tick at least one system under "Compared with" in step 2.</div></div>
+      </div>
+
+      <div class="tab-panel" id="panel-sop34" role="tabpanel" aria-labelledby="tab-sop34" hidden>
+        <div class="sop-head"><div>
+          <div class="sop-tag">SPECIFIC PROBLEMS 3 AND 4</div>
+          <h3>Why a baseline has no faithfulness result</h3>
+        </div></div>
+        <div class="na-grid">
+          <div class="na-card">
+            <b>SOP 3 asks</b>
+            <p>What the faithfulness values are: the Area Under the Deletion Curve of each of ArtifyAD's
+            eight evidence channels, under targeted and under random deletion.</p>
+          </div>
+          <div class="na-card">
+            <b>SOP 4 asks</b>
+            <p>Whether deleting what a channel points at lowers the confidence faster than deleting random
+            areas (Ha2).</p>
+          </div>
+          <div class="na-card">
+            <b>Why it does not apply</b>
+            <p>Both questions are defined on ArtifyAD's eight evidence channels and its deletion protocol. The
+            papers do show maps of their own (Lađević et al. Grad-CAM++ on each convolution layer, Wolter et al.
+            saliency maps, Man &amp; Cho heatmaps whose method is not named), but none of them has those channels
+            or a deletion test, and Chapter 3 does not ask these two questions of the baselines. They are answered
+            for ArtifyAD only, on the Block Evaluation page.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-method" role="tabpanel" aria-labelledby="tab-method" hidden>
+        <div class="sop-head"><div>
+          <div class="sop-tag">METHOD</div>
+          <h3>Where every number comes from</h3>
+        </div></div>
+        <details class="info" open>
+          <summary><b>1. Scores:</b> each baseline's own trained model</summary>
+          <div class="info-b">
+            <p>A prediction file holds one row per picture: its path, its stated class and the baseline's
+            P(AI). The terminal tools (<code>tools/ladevic.py</code>, <code>wolter.py</code>, <code>mancho.py</code>)
+            write it with the same model-loading code every reported baseline number goes through, so a value
+            here equals the evaluator's for the same checkpoint and picture. The demo files were made that way
+            from the D3-trained models; <code>demo-block/baselines/README.md</code> lists which checkpoint made each.</p>
+          </div>
+        </details>
+        <details class="info">
+          <summary><b>2. Partition:</b> the same blocks for every system</summary>
+          <div class="info-b">
+            <p>The pictures every chosen file shares are split into k disjoint blocks, stratified on class and,
+            when a <code>PROVENANCE.csv</code> is loaded, on generator, art category and background. The split
+            depends only on the pictures and the seed, never on which system is measured, so the blocks are the
+            same ones the Block Evaluation page uses for ArtifyAD.</p>
+          </div>
+        </details>
+        <details class="info">
+          <summary><b>3. Statistics:</b> one implementation</summary>
+          <div class="info-b">
+            <p>The page posts the rows to the detector's <code>/blocks</code> service, the same Python as the
+            Block Evaluation page and <code>tools/block_report.py</code>: block metrics at the 0.5 threshold,
+            block mean, SD and 95% CI for SOP 1, and the paired t-test (Wilcoxon when Shapiro&ndash;Wilk rejects
+            normality) with Bonferroni &alpha; = 0.05/3 for SOP 2. Nothing is recomputed in the browser.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="baseline-blocks.js" defer></script>
+</body>
+</html>

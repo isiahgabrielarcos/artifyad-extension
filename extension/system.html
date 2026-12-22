@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="img-src 'self' data: https:; script-src 'self'; style-src 'self' 'unsafe-inline';" />
+  <title>ArtifyAD | System</title>
+  <link rel="icon" type="image/png" href="icons/icon32.png" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="system.css" />
+  <link rel="stylesheet" href="theme-light.css" />
+  <script src="config.js"></script>
+  <script src="theme.js"></script>
+  <script src="footer.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 46 32" fill="#fff" aria-hidden="true"><path d="M0.4,27 C0.2,12.5 8.6,0 20.6,0 C31,0 38.8,9 43.2,23.6 L41.6,24 C36.6,11.2 29.6,4.1 20.6,4.1 C12.2,4.1 7,12 6.8,21.6 Z"/><path d="M21.6,8 C23.2,10 24.6,12.8 26.6,17 C28.6,20.4 31,23.2 32.2,25.8 C32,27.8 30.6,29.8 29.3,31 C28.4,29.5 27.4,26.8 26.2,23.6 C25.1,20.4 24,17.6 22.3,14.6 C19.8,17.6 15.8,22 11.6,26.2 C8.8,28.9 6.2,31.2 3.2,31.6 C1.2,31.7 0.2,30 0.2,27 L0.4,21.6 C3,20.2 6.6,19.6 9,18.8 C13.4,16.4 17.8,12.4 21.6,8 Z"/><circle cx="44.9" cy="26.7" r="1.1"/></svg>
+      <span>ArtifyAD</span>
+    </div>
+    <nav class="site-nav" aria-label="Main">
+      <a href="dashboard.html">HOME</a>
+      <a href="batch.html">BATCH</a>
+      <a href="extra.html" aria-current="page">EXTRA</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ================= What the study set out to answer ================= -->
+    <section class="card sop-card">
+      <div class="sop-head">
+        <h3>What this system is measured on</h3>
+        <p class="muted" id="sop-source">Reading the served model...</p>
+      </div>
+
+      <div class="sop-grid">
+        <!-- SOP 1 -->
+        <div class="sop-block" id="sop1-block">
+          <div class="sop-tag">SPECIFIC PROBLEM 1</div>
+          <p class="sop-q">What is the performance of the proposed dual-branch
+            forensic system in detecting AI-generated and human-made digital
+            drawings in terms of <strong>accuracy, precision and recall</strong>,
+            on generators represented during training and on generators not
+            represented during training?</p>
+          <div id="sop1-body" class="sop-body">
+            <p class="muted">Waiting for the detection server...</p>
+          </div>
+        </div>
+
+        <!-- SOP 2 -->
+        <div class="sop-block" id="sop2-block">
+          <div class="sop-tag">SPECIFIC PROBLEM 2</div>
+          <p class="sop-q">How faithful are the visual explanations in
+            identifying the image regions influencing its classification
+            decisions, as measured by the <strong>Area Under the Deletion
+            Curve</strong> for each evidence channel?</p>
+          <div id="sop2-body" class="sop-body">
+            <p class="muted">Waiting for the detection server...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Architecture, two panels ================= -->
+    <section class="card">
+      <div class="sop-head">
+        <h3>How a decision is built</h3>
+        <p class="muted">
+          Click any block. The right panel shows what that block produced for
+          the picture most recently analysed on the Home page, and where its
+          output goes next. Blocks drawn in teal are the parts of the
+          architecture this study contributes.
+        </p>
+      </div>
+
+      <div class="arch-split">
+        <!-- LEFT: the diagram -->
+        <div class="arch-pane" id="arch-pane"></div>
+
+        <!-- RIGHT: the selected block's output -->
+        <aside class="out-pane" id="out-pane">
+          <p class="muted">Select a block on the left.</p>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="system.js"></script>
+</body>
+</html>

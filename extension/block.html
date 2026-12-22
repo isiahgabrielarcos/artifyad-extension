@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="img-src 'self' data: https:; script-src 'self'; style-src 'self' 'unsafe-inline';" />
+  <title>ArtifyAD | Block evaluation</title>
+  <link rel="icon" type="image/png" href="icons/icon32.png" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="batch.css" />
+  <link rel="stylesheet" href="block.css" />
+  <link rel="stylesheet" href="theme-light.css" />
+  <script src="config.js"></script>
+  <script src="theme.js"></script>
+  <script src="footer.js" defer></script>
+</head>
+<body>
+  <div class="page-grid" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 46 32" fill="#fff" aria-hidden="true"><path d="M0.4,27 C0.2,12.5 8.6,0 20.6,0 C31,0 38.8,9 43.2,23.6 L41.6,24 C36.6,11.2 29.6,4.1 20.6,4.1 C12.2,4.1 7,12 6.8,21.6 Z"/><path d="M21.6,8 C23.2,10 24.6,12.8 26.6,17 C28.6,20.4 31,23.2 32.2,25.8 C32,27.8 30.6,29.8 29.3,31 C28.4,29.5 27.4,26.8 26.2,23.6 C25.1,20.4 24,17.6 22.3,14.6 C19.8,17.6 15.8,22 11.6,26.2 C8.8,28.9 6.2,31.2 3.2,31.6 C1.2,31.7 0.2,30 0.2,27 L0.4,21.6 C3,20.2 6.6,19.6 9,18.8 C13.4,16.4 17.8,12.4 21.6,8 Z"/><circle cx="44.9" cy="26.7" r="1.1"/></svg>
+      <span>ArtifyAD</span>
+    </div>
+    <nav class="site-nav" aria-label="Main">
+      <a href="dashboard.html">HOME</a>
+      <a href="batch.html">BATCH</a>
+      <a href="extra.html" aria-current="page">EXTRA</a>
+    </nav>
+  </header>
+
+  <main class="wrap wide">
+
+    <section class="page-hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-left">
+        <div class="hero-eyebrow"><span class="hero-dot" aria-hidden="true"></span><a class="eyebrow-link" href="extra.html">ArtifyAD / Extra</a>&nbsp;/ Block evaluation</div>
+        <h1 class="hero-title">Block Evaluation</h1>
+        <div class="hero-scan" aria-hidden="true"><span></span></div>
+      </div>
+      <div class="hero-right">
+        <p class="hero-lead">Turn one set of pictures into many tested observations.</p>
+        <p>The set is split into <strong>disjoint stratified blocks</strong> and every
+        metric is computed inside each block, so ArtifyAD and the baselines can be
+        compared on the same blocks and the four specific problems answered on the
+        pictures you load.</p>
+        <ol class="hero-steps">
+          <li><span>1</span>Add pictures</li>
+          <li><span>2</span>Add baselines</li>
+          <li><span>3</span>Run</li>
+          <li><span>4</span>Read the four problems</li>
+        </ol>
+        <div class="status-chips" aria-live="polite">
+          <button type="button" class="status-chip" id="chip-server" title="Check the detector again">
+            <i class="dot"></i><span>Detector: checking</span>
+          </button>
+          <span class="status-chip" id="chip-pics"><i class="dot"></i><span>No pictures</span></span>
+          <span class="status-chip" id="chip-base"><i class="dot"></i><span>No baselines</span></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="sop-band" aria-label="The four specific problems">
+      <div class="sop-card m"><b>SOP 1</b><span>What the performance is</span><em>reported</em></div>
+      <div class="sop-card t"><b>SOP 2</b><span>Does it differ from the baselines</span><em>Ha1, tested</em></div>
+      <div class="sop-card m"><b>SOP 3</b><span>What the faithfulness values are</span><em>reported</em></div>
+      <div class="sop-card t"><b>SOP 4</b><span>Targeted vs random deletion</span><em>Ha2, tested</em></div>
+    </div>
+
+    <div class="setup-grid three">
+
+      <!-- --------------------------------------------------- 1. pictures -->
+      <section class="card step-card" id="step-pics">
+        <div class="step-title"><span class="step-n">1</span><h3>Add Pictures</h3></div>
+
+        <div class="dropbox" id="dz-pics" tabindex="0" role="button"
+             aria-label="Drop a folder, a zip or pictures here, or press Enter to choose files">
+          <svg class="dropbox-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V5m0 0-4 4m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="dropbox-main">Drop a folder, a .zip or pictures here</div>
+          <div class="dropbox-sub">or choose them</div>
+          <div class="btn-row center">
+            <button type="button" class="chip" id="btn-dir"><svg class="chip-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>Folder</button>
+            <button type="button" class="chip" id="btn-zip"><svg class="chip-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4.5 4.5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-13.5a2 2 0 0 1 2-2z"/><path d="M11 3.5v2M11 7.5v2M11 11.5v2"/><rect x="9.5" y="14.5" width="3" height="3.5" rx=".8"/></svg>.zip</button>
+            <button type="button" class="chip" id="btn-files"><svg class="chip-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 16 15 11l-8.5 8.5"/></svg>Files</button>
+            <button type="button" class="chip ghost clear-btn" id="btn-clear" disabled><svg class="chip-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v2M6.5 7l.8 11.6A2 2 0 0 0 9.3 20.5h5.4a2 2 0 0 0 2-1.9L17.5 7M10.5 11v5.5M13.5 11v5.5"/></svg>Clear</button>
+          </div>
+          <div class="dropbox-fmt">A <code class="mark">PROVENANCE.csv</code> or <code class="mark">labels.csv</code> beside them sets the classes</div>
+        </div>
+        <input type="file" id="f-dir" webkitdirectory directory multiple hidden />
+        <input type="file" id="f-zip" accept=".zip" hidden />
+        <input type="file" id="f-files" accept="image/*,.csv" multiple hidden />
+
+        <button type="button" class="demo-btn" id="btn-demo" style="display:none">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+          <span><strong>Load the demo set</strong><small>200 labelled pictures and the three baseline files</small></span>
+        </button>
+
+        <div class="notice" id="pics-note" hidden></div>
+        <div class="loaded" id="pics-summary" hidden></div>
+      </section>
+
+      <!-- -------------------------------------------------- 2. baselines -->
+      <section class="card step-card" id="step-base">
+        <div class="step-title"><span class="step-n">2</span><h3>Add Baselines</h3><span class="step-for">for SOP 2</span></div>
+
+        <label class="del-switch" for="f-alone" id="alone-row">
+          <input type="checkbox" id="f-alone" />
+          <span class="tgl" aria-hidden="true"></span>
+          <span class="tgl-text">
+            <strong>Run ArtifyAD alone</strong>
+            <span class="tgl-sub">Skips SOP 2. SOP 1, SOP 3 and SOP 4 do not need a baseline.</span>
+          </span>
+        </label>
+
+        <div class="step-body" id="base-body">
+          <div class="dropbox small" id="dz-base" tabindex="0" role="button"
+               aria-label="Drop baseline prediction files here, or press Enter to choose">
+            <svg class="dropbox-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M9 13h6M9 17h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <div class="dropbox-main">Drop <code class="mark">predictions_*.csv</code> here</div>
+            <div class="dropbox-sub">One file per baseline, as <code class="mark">tools/evaluate.py</code> writes them</div>
+            <div class="btn-row center">
+              <button type="button" class="chip" id="btn-base"><svg class="chip-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Choose CSVs</button>
+              <button type="button" class="chip ghost clear-btn" id="btn-base-clear" disabled><svg class="chip-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v2M6.5 7l.8 11.6A2 2 0 0 0 9.3 20.5h5.4a2 2 0 0 0 2-1.9L17.5 7M10.5 11v5.5M13.5 11v5.5"/></svg>Remove all</button>
+            </div>
+          </div>
+          <input type="file" id="f-base" accept=".csv" multiple hidden />
+
+          <div class="sample-row">
+            <span class="sample-l">Sample files for the demo pictures, scored by the D3-trained baselines</span>
+            <div class="sample-btns">
+              <button type="button" class="chip" data-sample="ladevic2024">Lađević 2024</button>
+              <button type="button" class="chip" data-sample="wolter2022">Wolter 2022</button>
+              <button type="button" class="chip" data-sample="mancho2026">Man &amp; Cho 2026</button>
+              <button type="button" class="chip" id="btn-sample-all">All three</button>
+            </div>
+          </div>
+          <div class="base-chips" id="base-chips"></div>
+          <div class="notice" id="base-note" hidden></div>
+          <p class="hint"><svg class="hint-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg><span>SOP 2 is a comparison and cannot run without at
+            least one baseline. <b>Load the demo set</b> adds all three.</span></p>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------ 3. run -->
+      <section class="card step-card run-card" id="step-run">
+        <div class="step-title"><span class="step-n">3</span><h3>Run</h3></div>
+
+        <div class="set-grid">
+          <label class="blk-num">
+            <span class="blk-label">Blocks (k)</span>
+            <input type="text" id="f-k" value="auto" inputmode="numeric" />
+          </label>
+          <label class="blk-num">
+            <span class="blk-label">Partition seed</span>
+            <input type="number" id="f-seed" value="4000" />
+          </label>
+        </div>
+        <p class="set-note"><code class="mark">auto</code> picks k from the number of pictures, up to the 20
+          Chapter 3 specifies. Type a number to pin it.</p>
+
+        <label class="del-switch" for="f-deletion">
+          <input type="checkbox" id="f-deletion" />
+          <span class="tgl" aria-hidden="true"></span>
+          <span class="tgl-text">
+            <strong>Deletion test on every picture</strong>
+            <span class="tgl-sub" id="del-est">Needed for SOP 3 and SOP 4. All eight evidence
+              channels, 539 forward passes per picture, about 32&nbsp;s each.</span>
+          </span>
+        </label>
+
+        <div class="run-btns">
+          <button type="button" class="rbtn rbtn-start" id="btn-start" disabled>
+            <span class="lbl">Start</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" class="fill"/></svg>
+          </button>
+          <button type="button" class="rbtn rbtn-stop" id="btn-stop" disabled>
+            <span class="lbl">Stop</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="5.5" width="13" height="13" rx="2" class="fill"/></svg>
+          </button>
+          <span class="run-why" id="start-why">Load pictures first.</span>
+        </div>
+
+        <div class="prog-block">
+          <div class="prog-cap-row">
+            <div class="prog-cap">Scoring</div>
+          </div>
+          <div class="pbar" role="progressbar" aria-label="Run progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="run-track">
+            <div class="pbar-fill" id="run-bar"></div>
+            <span class="pbar-pct" id="run-pct">0%</span>
+          </div>
+          <div class="run-meta"><span id="progress">No run yet.</span></div>
+        </div>
+
+        <div class="notice err" id="run-error" hidden></div>
+        <div class="notice" id="k-note" hidden></div>
+
+        <div class="export-row">
+          <button type="button" class="rbtn rbtn-violet rbtn-sm" id="btn-export" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+            <span class="lbl">Export JSON</span>
+          </button>
+          <button type="button" class="rbtn rbtn-violet rbtn-sm" id="btn-export-csv" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 10h17M3.5 15h17M10 4.5v15"/></svg>
+            <span class="lbl">Export blocks CSV</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ------------------------------------------------------------ results -->
+    <section class="card live-card results-panel" id="card-results">
+      <div class="live-head">
+        <div>
+          <div class="head-title"><span class="step-n">4</span><h3>Results</h3></div>
+          <p class="card-sub">Every number below is computed inside the blocks. Pick a tile or a tab to read one problem at a time.</p>
+        </div>
+      </div>
+      <div class="sum-strip" id="summary">
+        <button type="button" class="sum-tile" data-tab="sop1"><span class="sum-l">Pictures</span><span class="sum-v" id="sum-n">&mdash;</span><span class="sum-s" id="sum-n-s">&nbsp;</span></button>
+        <button type="button" class="sum-tile" data-tab="blocks"><span class="sum-l">Blocks</span><span class="sum-v" id="sum-k">&mdash;</span><span class="sum-s" id="sum-k-s">&nbsp;</span></button>
+        <button type="button" class="sum-tile" data-tab="sop1"><span class="sum-l">Accuracy</span><span class="sum-v" id="sum-acc">&mdash;</span><span class="sum-s">block mean</span></button>
+        <button type="button" class="sum-tile" data-tab="sop1"><span class="sum-l">Precision</span><span class="sum-v" id="sum-prec">&mdash;</span><span class="sum-s">block mean</span></button>
+        <button type="button" class="sum-tile" data-tab="sop1"><span class="sum-l">Recall</span><span class="sum-v" id="sum-rec">&mdash;</span><span class="sum-s">block mean</span></button>
+        <button type="button" class="sum-tile" data-tab="sop2"><span class="sum-l">SOP 2</span><span class="sum-v" id="sum-s2">&mdash;</span><span class="sum-s" id="sum-s2-s">&nbsp;</span></button>
+        <button type="button" class="sum-tile" data-tab="sop4"><span class="sum-l">SOP 4</span><span class="sum-v" id="sum-s4">&mdash;</span><span class="sum-s" id="sum-s4-s">&nbsp;</span></button>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Results">
+        <button type="button" class="tab" role="tab" id="tab-sop1" aria-controls="panel-sop1" aria-selected="true" data-tab="sop1"><i class="tab-dot" id="dot-sop1"></i>SOP 1</button>
+        <button type="button" class="tab" role="tab" id="tab-blocks" aria-controls="panel-blocks" aria-selected="false" tabindex="-1" data-tab="blocks"><i class="tab-dot" id="dot-blocks"></i>Blocks</button>
+        <button type="button" class="tab" role="tab" id="tab-sop2" aria-controls="panel-sop2" aria-selected="false" tabindex="-1" data-tab="sop2"><i class="tab-dot" id="dot-sop2"></i>SOP 2</button>
+        <button type="button" class="tab" role="tab" id="tab-sop3" aria-controls="panel-sop3" aria-selected="false" tabindex="-1" data-tab="sop3"><i class="tab-dot" id="dot-sop3"></i>SOP 3</button>
+        <button type="button" class="tab" role="tab" id="tab-sop4" aria-controls="panel-sop4" aria-selected="false" tabindex="-1" data-tab="sop4"><i class="tab-dot" id="dot-sop4"></i>SOP 4</button>
+        <button type="button" class="tab" role="tab" id="tab-method" aria-controls="panel-method" aria-selected="false" tabindex="-1" data-tab="method"><i class="tab-dot none"></i>How it is calculated</button>
+      </div>
+
+  <div class="tab-panel" id="panel-sop1" role="tabpanel" aria-labelledby="tab-sop1" hidden>
+      <div class="sop-head">
+        <div>
+          <div class="sop-tag">SPECIFIC PROBLEM 1 (MEASUREMENT)</div>
+          <h3>What is the classification performance?</h3>
+        </div>
+      </div>
+      <p class="sop-q">Block mean, standard deviation and 95% confidence
+        interval. No hypothesis, no test.</p>
+      <details class="info tight">
+        <summary>What these columns mean</summary>
+        <div class="info-b">
+          <p><b>Block mean</b> is the average of the metric across the blocks.
+          For Accuracy it equals the figure over the whole set, because the
+          blocks are of equal size. For Precision and Recall the two differ
+          slightly, because each has a denominator that varies from block to
+          block. That divergence is expected, not an error.</p>
+          <p><b>SD</b> is how much the metric moves between blocks. <b>95%
+          CI</b> is how precisely the mean itself is pinned down. Neither is a
+          test against anything.</p>
+        </div>
+      </details>
+      <div id="sop1-body" class="sop-body"><div class="empty-state"><b>No results yet.</b> Load pictures in step 1, then press Start.</div></div>
+    </div>
+
+  <div class="tab-panel" id="panel-blocks" role="tabpanel" aria-labelledby="tab-blocks" hidden>
+    <div class="sop-head"><div>
+      <div class="sop-tag">THE PARTITION</div>
+      <h3 id="blocks-title">The blocks</h3>
+    </div></div>
+    <p class="sop-q">Each row is one block: its composition and the three metrics computed inside it.
+      These are the observations the t-test in SOP 2 consumes.</p>
+    <div class="table-scroll">
+      <table class="res-table" id="blocks-table">
+        <thead><tr>
+          <th>Block</th><th>Images</th><th>AI</th><th>Human</th>
+          <th>Accuracy</th><th>Precision</th><th>Recall</th>
+        </tr></thead>
+        <tbody id="blocks-body">
+          <tr class="empty-row"><td colspan="7">No run yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="tab-panel" id="panel-sop2" role="tabpanel" aria-labelledby="tab-sop2" hidden>
+      <div class="sop-head">
+        <div>
+          <div class="sop-tag">SPECIFIC PROBLEM 2 (Ha1)</div>
+          <h3>Does the performance differ from the baselines?</h3>
+        </div>
+      </div>
+      <p class="sop-q">Paired-samples t-test, two-sided, on the block-level
+        values above.</p>
+      <details class="info tight">
+        <summary>How to read this table</summary>
+        <div class="info-b">
+          <p><b>Difference</b> is ArtifyAD minus the baseline, in percentage
+          points, averaged over the blocks. Positive favours ArtifyAD.</p>
+          <p><b>t</b> is that difference divided by its standard error;
+          <b>p</b> is how often a difference that size would arise by chance if
+          the true difference were zero; <b>Cohen's d</b> is the difference in
+          units of its own standard deviation, so it says how big the effect is
+          rather than how certain it is.</p>
+          <p>Two-sided, so a baseline beating ArtifyAD shows up as a
+          significant <em>negative</em> difference and is reported as found.
+          A result marked <em>ns</em> means no difference was detected, not
+          that the two frameworks are equal.</p>
+        </div>
+      </details>
+      <div id="sop2-body" class="sop-body"><div class="empty-state"><b>Needs baselines.</b> SOP 2 is a comparison. Add at least one baseline in step 2 (the demo set loads three), then run.</div></div>
+    </div>
+  <div class="tab-panel" id="panel-sop3" role="tabpanel" aria-labelledby="tab-sop3" hidden>
+      <div class="sop-head">
+        <div>
+          <div class="sop-tag">SPECIFIC PROBLEM 3 (MEASUREMENT)</div>
+          <h3>What are the faithfulness values?</h3>
+        </div>
+      </div>
+      <p class="sop-q">Area Under the Deletion Curve per evidence channel,
+        under targeted and under random deletion. Reported, not tested.</p>
+      <details class="info tight">
+        <summary>What an AUDC value is</summary>
+        <div class="info-b">
+          <p>Each picture's evidence map ranks the 49 cells of the 7&times;7
+          grid. The cells are removed one per step, highest first, and the
+          system's confidence in the class it gave the intact picture is
+          recorded after each removal. The area under that curve is the AUDC.</p>
+          <p>A <b>lower</b> targeted area is the good one: it means confidence
+          fell away sooner when the regions the channel ranked first were the
+          ones removed. The random column is the same procedure in a random
+          order, averaged over three seeded draws, and serves as the
+          reference.</p>
+        </div>
+      </details>
+      <div id="sop3-body" class="sop-body"><div class="empty-state"><b>Needs the deletion test.</b> Switch it on in step 3 and run. It measures all eight evidence channels on every picture.</div></div>
+    </div>
+  <div class="tab-panel" id="panel-sop4" role="tabpanel" aria-labelledby="tab-sop4" hidden>
+      <div class="sop-head">
+        <div>
+          <div class="sop-tag">SPECIFIC PROBLEM 4 (Ha2)</div>
+          <h3>Is targeted deletion lower than random deletion?</h3>
+        </div>
+      </div>
+      <p class="sop-q">Paired-samples t-test, one-sided, per evidence
+        channel, on <code>AUDC(random) &minus; AUDC(targeted)</code>.</p>
+      <details class="info tight">
+        <summary>What each outcome means</summary>
+        <div class="info-b">
+          <p><b>faithful:</b> the targeted area is significantly lower
+          than the random one at the corrected threshold, so the regions that
+          channel highlights really do carry the decision.</p>
+          <p><b>inconclusive:</b> anything else. Chapter 3 has only these
+          two outcomes. Which way an inconclusive channel fell is read off the
+          difference and its 95% interval: an interval entirely below zero
+          means removing what the channel points at mattered <em>less</em> than
+          removing random area. That is reported as found, not redesigned.</p>
+          <p><b>Skewness</b> is shown instead of a normality test. With a
+          thousand pairs per channel the t-test holds without one, so SOP 4
+          never switches to Wilcoxon.</p>
+        </div>
+      </details>
+      <div id="sop4-body" class="sop-body"><div class="empty-state"><b>Needs the deletion test.</b> Switch it on in step 3 and run. It measures all eight evidence channels on every picture.</div></div>
+    </div>
+
+  <div class="tab-panel" id="panel-method" role="tabpanel" aria-labelledby="tab-method" hidden>
+    <div class="sop-head"><div>
+      <div class="sop-tag">METHOD</div>
+      <h3>How each number is produced</h3>
+    </div></div>
+    <p class="sop-q">Four steps, in order. Open any one to see the rule and the arithmetic behind it.
+      Nothing on this page is estimated or smoothed.</p>
+      <details class="info">
+        <summary>Why blocks exist at all</summary>
+        <div class="info-b">
+          <p>
+            The BATCH page reports one number per metric over the whole set.
+            One number has no variability, so it admits no test of
+            significance.
+          </p>
+          <p>
+            Partitioning the set into disjoint blocks and computing the metric
+            <em>inside</em> each one turns that single figure into k paired
+            observations, which is what the paired t-test consumes. Every
+            framework is scored on the <em>same</em> blocks, so the difficulty
+            of a block is common to all of them and cancels in the within-block
+            subtraction. That is the unit of observation the methodology
+            defines.
+          </p>
+        </div>
+      </details>
+      <details class="info">
+        <summary>Why only two of the four carry a test</summary>
+        <div class="info-b">
+          <p>
+            SOP 1 and SOP 3 are measurement questions: they ask what the
+            performance and the faithfulness values <em>are</em>, and they are
+            answered by reporting them.
+          </p>
+          <p>
+            A hypothesis is a claim that evidence could contradict, and only a
+            question naming a reference condition makes such a claim. SOP 2
+            names the baselines; SOP 4 names random deletion. Those two carry
+            Ha1 and Ha2. The other two carry no test, and this page does not
+            invent one for them.
+          </p>
+        </div>
+      </details>
+      <details class="info">
+        <summary><b>1. Partition:</b> how the blocks are formed</summary>
+        <div class="info-b">
+          <p>
+            The set is split into <b id="k-echo">k</b> disjoint blocks by
+            stratified random sampling on <b>class</b>, <b>source
+            generator</b>, <b>art category</b> and <b>background type</b>,
+            wherever those labels exist.
+          </p>
+          <p>
+            Rows of each stratum are shuffled under the seed and then dealt
+            round-robin across the blocks. Dealing rather than assigning at
+            random is what keeps the blocks balanced when a stratum holds fewer
+            rows than there are blocks: a rare cell with eleven images lands in
+            eleven different blocks instead of piling into one.
+          </p>
+          <p>
+            <b>k is chosen from the set size.</b> Chapter 3 specifies k = 20 on
+            the finished dataset, where the blocks hold 225 and 250 images. A
+            smaller set would give blocks too thin for Precision to be stable,
+            so k falls until the blocks are usable, and the run says so
+            rather than printing a number that looks like the specified one.
+          </p>
+        </div>
+      </details>
+
+      <details class="info">
+        <summary><b>2. Metrics:</b> computed inside each block</summary>
+        <div class="info-b">
+          <p>
+            A confusion matrix is built <em>within</em> each block at the 0.5
+            threshold, with AI-generated as the positive class:
+          </p>
+          <ul class="how-math">
+            <li><code>Accuracy&nbsp; = (TP + TN) / (TP + TN + FP + FN)</code></li>
+            <li><code>Precision = TP / (TP + FP)</code></li>
+            <li><code>Recall&nbsp;&nbsp;&nbsp; = TP / (TP + FN)</code></li>
+          </ul>
+          <p>
+            A block in which a framework predicts <em>no</em> image as
+            AI-generated has no defined Precision (its denominator is
+            zero) and is shown as <em>undefined</em> rather than filled
+            in. That pair is dropped from the test and the drop is counted.
+          </p>
+        </div>
+      </details>
+
+      <details class="info">
+        <summary><b>3. Reporting:</b> SOP 1 and SOP 3</summary>
+        <div class="info-b">
+          <p>The block values give a mean, a standard deviation and an interval:</p>
+          <ul class="how-math">
+            <li><code>SD = sqrt( &Sigma;(x&#7522; &minus; x&#772;)&sup2; / (k &minus; 1) )</code></li>
+            <li><code>CI = x&#772; &plusmn; t<sub>0.975, k&minus;1</sub> &middot; SD / sqrt(k)</code></li>
+          </ul>
+          <p>
+            The interval describes how precisely the mean is estimated. It is
+            <b>not</b> a test against any reference value, and nothing here
+            treats it as one.
+          </p>
+        </div>
+      </details>
+
+      <details class="info">
+        <summary><b>4. Testing:</b> SOP 2 and SOP 4, and how the t-test works</summary>
+        <div class="info-b">
+          <p>
+            Both hypotheses use the <b>paired-samples t-test</b>. Pairing is
+            what makes it valid: every framework is scored on the <em>same</em>
+            blocks, and both deletion orders run on the <em>same</em> images,
+            so the difficulty of a block or a picture is common to both sides
+            and cancels in the subtraction.
+          </p>
+          <ul class="how-math">
+            <li><code>d&#7522; = a&#7522; &minus; b&#7522;</code> &nbsp; one difference per pair</li>
+            <li><code>t = d&#772; / (SD<sub>d</sub> / sqrt(n))</code> &nbsp; on <code>n &minus; 1</code> degrees of freedom</li>
+            <li><code>Cohen's d = d&#772; / SD<sub>d</sub></code> &nbsp; the paired effect size</li>
+          </ul>
+          <p>
+            A large <code>t</code> means the average difference is large
+            relative to how much it varies from pair to pair. The p-value is
+            how often a difference that size would arise if the true difference
+            were zero.
+          </p>
+        </div>
+      </details>
+
+      <details class="info">
+        <summary>Sidedness and the two Bonferroni families</summary>
+        <div class="info-b">
+          <p>
+            <b>SOP 2 / Ha1 is two-sided.</b> It asks whether a difference
+            exists without asserting a direction, so a baseline beating
+            ArtifyAD is a detectable and reportable outcome. Bonferroni runs
+            within each family of three baseline comparisons:
+            &alpha;&nbsp;=&nbsp;0.05/3&nbsp;=&nbsp;<b>0.01667</b>.
+          </p>
+          <p>
+            <b>SOP 4 / Ha2 is one-sided.</b> It predicts in advance that
+            targeted deletion gives the <em>lower</em> area, so the quantity
+            tested is <code>AUDC(random) &minus; AUDC(targeted)</code> and the
+            prediction is that it is positive. Bonferroni runs within each
+            evaluation-set &times; condition family across its eight channels:
+            &alpha;&nbsp;=&nbsp;0.05/8&nbsp;=&nbsp;<b>0.00625</b>.
+          </p>
+          <p>
+            The families are kept separate because they answer separate
+            questions. No verdict is used to support another and the families
+            are never pooled.
+          </p>
+        </div>
+      </details>
+
+      <details class="info">
+        <summary>The fallback, declared before any result is seen</summary>
+        <div class="info-b">
+          <p>
+            The t-test assumes the paired <em>differences</em> are roughly
+            normal. How that is checked differs between the two tests:
+          </p>
+          <ul>
+            <li><b>SOP 2</b>, twenty pairs: Shapiro&ndash;Wilk on the
+            differences. If it rejects normality at 0.05, that comparison falls
+            back to the <b>Wilcoxon signed-rank test</b> and is labelled as such
+            in the table.</li>
+            <li><b>SOP 4</b>, a thousand pairs per channel: the skewness of the
+            differences is reported instead, since a sample that large is
+            enough for the t-test to hold. There is no fallback.</li>
+          </ul>
+          <p>
+            The rule is fixed here, in advance, and applied automatically.
+            Choosing a test after seeing which one gives the nicer p-value
+            would not be defensible; declaring the rule first is what makes
+            this one so.
+          </p>
+          <p>
+            Every test reports Cohen&rsquo;s d and a <b>95%</b> confidence
+            interval of the mean difference. The interval is always 95%; the
+            corrected &alpha; decides only the verdict.
+          </p>
+        </div>
+      </details>
+    <div class="ex-wrap">
+      <h4>What the output looks like</h4>
+      <p class="sop-q">A worked example on invented numbers, so the shape of each table is readable before a run
+        finishes. <strong>Nothing in it is a measurement.</strong></p>
+      <button type="button" id="btn-example" class="chip">Show the worked example</button>
+      <div id="example-body" hidden></div>
+    </div>
+  </div>
+    </section>
+
+  </main>
+
+  <script src="zipread.js" defer></script>
+  <script src="block.js" defer></script>
+</body>
+</html>

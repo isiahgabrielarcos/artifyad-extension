@@ -1,0 +1,89 @@
+/* System page: the SOP panel and the two-panel architecture explorer. */
+
+/* ── Specific problems ──────────────────────────────────────────────────── */
+.sop-head{ margin-bottom:16px; }
+.sop-head h3{ margin-bottom:6px; }
+.sop-grid{ display:grid; gap:18px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.sop-block{
+  background:var(--panel-2); border:1px solid var(--line);
+  border-radius:12px; padding:16px;
+}
+.sop-tag{
+  font-size:11px; font-weight:800; letter-spacing:.12em;
+  color:#7fd7ff; margin-bottom:8px;
+}
+.sop-q{ font-size:13px; line-height:1.6; color:var(--text); margin-bottom:14px; }
+.sop-body{ font-size:13px; }
+
+.sop-split{ font-size:12.5px; font-weight:700; color:var(--muted);
+  margin:14px 0 6px; }
+table.sop-table{ width:100%; border-collapse:collapse; font-size:12.5px; }
+table.sop-table th, table.sop-table td{
+  text-align:right; padding:5px 7px; border-bottom:1px solid var(--line);
+}
+table.sop-table th:first-child, table.sop-table td:first-child{ text-align:left; }
+table.sop-table thead th{ color:var(--muted); font-weight:700; font-size:11.5px; }
+/* The three metrics the Statement of the Problem names, marked apart from the
+   diagnostics that Chapter 3's correction sheet adds alongside them. */
+table.sop-table td.named{ color:var(--text); font-weight:700; }
+table.sop-table td.diag{ color:var(--muted); }
+.sop-legend{ font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.5; }
+.sop-warn{
+  margin-top:12px; padding:10px 12px; border-radius:9px; font-size:12.5px;
+  line-height:1.55; background:rgba(240,198,116,.12);
+  border:1px solid rgba(240,198,116,.35); color:#f0c674;
+}
+.sop-pass{ color:#5fe08a; font-weight:700; }
+.sop-fail{ color:#ff8b8b; font-weight:700; }
+
+/* ── Two-panel explorer ─────────────────────────────────────────────────── */
+.arch-split{ display:grid; gap:18px; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); align-items:start; }
+.arch-pane{
+  background:var(--panel-2); border:1px solid var(--line);
+  border-radius:12px; padding:10px; overflow-x:auto;
+}
+.arch-pane svg{ width:100%; min-width:430px; height:auto; display:block; }
+
+/* Blocks are buttons drawn in SVG. */
+.blk{ cursor:pointer; }
+.blk rect{ transition:fill .13s, stroke .13s; }
+.blk:hover rect{ stroke:#8fd0ff; }
+.blk.sel rect{ stroke:#8fd0ff; stroke-width:2.5; }
+.blk text{ pointer-events:none; }
+.blk:focus{ outline:none; }
+.blk:focus-visible rect{ stroke:#fff; stroke-width:2.5; }
+.lane-label{ font-size:10px; font-weight:800; letter-spacing:.1em; }
+
+.out-pane{
+  background:var(--panel-2); border:1px solid var(--line);
+  border-radius:12px; padding:16px; position:sticky; top:14px;
+}
+.out-title{ font-size:16px; font-weight:800; color:var(--text); margin-bottom:2px; }
+.out-kind{ font-size:11px; font-weight:800; letter-spacing:.1em;
+  color:#7fd7ff; margin-bottom:10px; }
+.out-kind.novel{ color:#39d3c0; }
+.out-desc{ font-size:12.5px; line-height:1.6; color:var(--muted); margin-bottom:12px; }
+.out-pane img{
+  width:100%; height:auto; border-radius:9px; border:1px solid var(--line);
+  background:#1a1f29; display:block; margin-bottom:10px;
+}
+.out-rows{ font-size:12.5px; }
+.out-row{
+  display:flex; justify-content:space-between; gap:12px;
+  padding:6px 0; border-bottom:1px solid var(--line);
+}
+.out-row span:first-child{ color:var(--muted); }
+.out-row span:last-child{ color:var(--text); font-weight:700; text-align:right; }
+.out-next{
+  margin-top:12px; font-size:12px; line-height:1.55; color:var(--muted);
+  padding-top:10px; border-top:1px solid var(--line);
+}
+.out-empty{
+  font-size:12.5px; line-height:1.6; color:var(--muted);
+  padding:12px; border-radius:9px; border:1px dashed var(--line);
+}
+
+@media (max-width:1000px){
+  .sop-grid, .arch-split{ grid-template-columns:minmax(0,1fr); }
+  .out-pane{ position:static; }
+}
